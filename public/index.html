@@ -1141,6 +1141,24 @@ body[data-bg="dots"]{background-image:radial-gradient(rgba(89,137,101,.18) 1.2px
 #weekView .jg195-calendar-nav button{flex:none}
 </style>
 
+
+<style id="jg-persona-style">
+#jgPersonaPicker{margin-top:14px;border-top:1px solid #dce8df;padding-top:13px}
+#jgPersonaPicker summary{cursor:pointer;color:#286541;font-weight:800;font-size:14px}
+#jgPersonaPicker p{font-size:13px;color:#536a5f;margin:9px 0 11px}
+.jg-persona-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jg-persona-choices a{display:grid;gap:3px;padding:10px 11px;border:1px solid #d5e6d9;background:#f4faf5;border-radius:10px;color:#23583a;text-decoration:none;font-size:14px}
+.jg-persona-choices small{color:#506a5c;font-size:11px}
+#jgPersonaBar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:8px 11px;border:1px solid var(--line,#d5e6d9);background:var(--jg184-tint,#edf7ee);border-radius:10px;color:var(--ink,#213c2b);font-size:12px}
+#jgPersonaBar[hidden]{display:none}
+#jgPersonaBar strong{font-size:13px}
+#jgPersonaBar nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#jgPersonaBar a{border:1px solid var(--line,#d5e6d9);background:var(--surface,#fff);color:inherit;border-radius:8px;padding:5px 8px;text-decoration:none;font-weight:700;white-space:nowrap}
+#jgPersonaBar a[aria-current]{background:#286541;color:#fff}
+html[data-persona]:not([data-persona-ready]) .app-shell{visibility:hidden}
+html[data-persona] :is(.account-menu-holder,[data-image-account],[data-image-expand="write"],[data-image-panel="write"],[data-image-route="settings"],[data-image-route="support"],[data-view="settings"],[data-view="support"],.jg181-contact,#exportHome,#editHistoryButton,#jgLifeEditButton,#foodlifeLifePanel,#legacyFoodDetails,#jgBowelInlineEditor,.jg-inline-edit,.event-edit,.event-delete,[data-meal-edit],[data-meal-delete],[data-day-meal-edit],[data-day-meal-delete],[data-jg110-start],[data-jg110-check],[data-jg110-stop],[data-jg110-finish]){display:none!important}
+</style>
+
 </head>
 <body>
 <div class="app-shell">
@@ -1173,6 +1191,14 @@ body[data-bg="dots"]{background-image:radial-gradient(rgba(89,137,101,.18) 1.2px
 </div>
 </div>
 </header>
+<div id="jgPersonaBar" hidden aria-label="발표용 페르소나">
+  <div><strong id="jgPersonaName"></strong> <span id="jgPersonaReference"></span></div>
+  <nav aria-label="페르소나 전환">
+    <a href="?persona=jihoo" data-persona-link="jihoo">지후</a>
+    <a href="?persona=seoyun" data-persona-link="seoyun">서윤</a>
+    <a href="/">종료</a>
+  </nav>
+</div>
 <section class="view active-view" id="dashboardView">
 <aside id="releaseNotice" class="release-notice" aria-label="장일기 운영 공지"><div class="release-copy"><span class="release-icon" aria-hidden="true">📢</span><div><strong id="releaseHeadline">장일기 v1.10.7</strong><p id="releaseText"></p></div></div><div class="release-actions"><button type="button" id="releaseOpenGuide">변경 사항 보기</button><button type="button" id="releaseReload">↻ 새로고침</button></div></aside>
 
@@ -1410,6 +1436,21 @@ body[data-bg="dots"]{background-image:radial-gradient(rgba(89,137,101,.18) 1.2px
 <div class="toast" id="toast" role="status"></div>
 <script>'use strict';
 /* 장일기: 의학적으로 검증되지 않은 총점·등급을 사용하지 않는 기록 중심 버전. */
+
+const jgPersonaOptions = Object.freeze({
+  jihoo: Object.freeze({id:'jihoo', name:'지후', reference:'2026-12-16', analysisDays:60}),
+  seoyun: Object.freeze({id:'seoyun', name:'서윤', reference:'2026-10-31', analysisDays:180}),
+});
+const jgPersonaKey = new URLSearchParams(location.search).get('persona');
+const jgPersona = Object.hasOwn(jgPersonaOptions, jgPersonaKey) ? jgPersonaOptions[jgPersonaKey] : null;
+let jgPersonaData = null;
+if(jgPersona) document.documentElement.dataset.persona = jgPersona.id;
+
+// Calendar dates stay on the selected Korean day even in browsers in other time zones.
+// Interval analysis still uses the original recorded instants and the fixed end of that day.
+const jgDiaryDay = () => jgPersona ? new Date(jgPersona.reference + 'T12:00:00') : new Date();
+const jgDiaryNow = () => jgPersona ? Date.parse(jgPersona.reference + 'T23:59:59.999+09:00') : Date.now();
+
 const ageGuides = {
   '10대': {title:'청소년의 배변 변화',body:'배변 형태와 복통을 꾸준히 기록해 보세요. 혈변, 체중 감소, 밤에 깨는 복통, 지속되는 증상이 있으면 보호자 및 의료진과 상담하세요.'},
   '20대': {title:'배변 습관과 지속되는 증상',body:'갑자기 달라진 배변 습관, 반복되는 복통과 설사·변비를 관찰해 보세요. 증상이 계속되면 진료를 통해 원인을 확인해야 합니다.'},
@@ -1427,10 +1468,10 @@ const bristolInfo = [
   ['7형','물처럼 묽은 형태','설사 형태로, 감염이나 음식 등 여러 요인과 관련이 있어요.']
 ];
 const flagValues = ['혈변','검은색 변','이유 없는 체중 감소','밤에 깨는 복통'];
-const dateKey = value => { const d=new Date(value); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
-const today = () => dateKey(new Date());
+const dateKey = value => { if(jgPersona && typeof value==='string' && /^(\d{4}-\d{2}-\d{2})(?:$|T.*\+09:00$)/.test(value))return value.slice(0,10); const d=new Date(value); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const today = () => dateKey(jgDiaryDay());
 const addDays = (d,n) => {const x=new Date(d);x.setDate(x.getDate()+n);return x;};
-const formatTime = v => new Intl.DateTimeFormat('ko-KR',{hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(v));
+const formatTime = v => new Intl.DateTimeFormat('ko-KR',{hour:'numeric',minute:'2-digit',hour12:true,...(jgPersona?{timeZone:'Asia/Seoul'}:{})}).format(new Date(v));
 const escapeHTML = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeInt = (n,a=0,b=7) => Number.isFinite(Number(n))?Math.min(b,Math.max(a,Math.round(Number(n)))):a;
 const avg = a => a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
@@ -1449,10 +1490,11 @@ let cloudData=blankData(), accountReady=false, cloudWrite=null, cloudUserEmail='
 // Prevent overlapping whole-diary writes from silently replacing each other.
 // Every writer uses a snapshot from readData(), so queuing stale snapshots is unsafe.
 let jgDiaryWritePending=false;
-function readData(){return normalizeData(JSON.parse(JSON.stringify(cloudData)));}
+function readData(){return normalizeData(JSON.parse(JSON.stringify(jgPersonaData || cloudData)));}
 function adoptCloudData(data,email){cloudData=normalizeData(data||blankData());accountReady=true;cloudUserEmail=email||'';const node=document.querySelector('#accountEmail');if(node)node.textContent=cloudUserEmail;const name=String(cloudData.profile?.displayName||'').trim();const initial=(name||cloudUserEmail).charAt(0).toUpperCase()||'나';document.querySelector('#accountAvatarLetter').textContent=initial;document.querySelector('#profileAvatarLetter').textContent=initial;window.__jangRefreshAvatar?.();document.querySelector('#accountDisplayName').textContent=name||'내 계정';document.querySelector('#adminModeButton').hidden=cloudUserEmail.trim().toLowerCase()!=='louis1004kkh@gmail.com';refreshAllViews();}
 function clearCloudSession(){cloudData=blankData();accountReady=false;cloudWrite=null;cloudUserEmail='';document.querySelector('#accountMenu')?.setAttribute('hidden','');document.querySelector('#accountMenuButton')?.setAttribute('aria-expanded','false');document.querySelector('#accountAvatarLetter').textContent='나';document.querySelector('#profileAvatarLetter').textContent='나';window.__jangRefreshAvatar?.(true);document.querySelector('#accountDisplayName').textContent='내 계정';document.querySelector('#adminModeButton').hidden=true;document.querySelector('#profileWelcome').hidden=true;document.querySelector('#adminPasswordModal').hidden=true;window.__jangilgiLockSupportAdmin?.();document.body.dataset.theme='leaf';document.body.dataset.bg='plain';}
 async function writeData(data){
+ if(jgPersona){showToast('페르소나 기록은 조회 전용이에요.');return false;}
  if(!accountReady||typeof cloudWrite!=='function'){showToast('먼저 로그인해 주세요.');return false;}
  // Do not enqueue stale whole-diary snapshots. A second tap is not a second edit.
  if(jgDiaryWritePending){showToast('이전 기록 저장이 끝난 뒤 다시 시도해 주세요.');return false;}
@@ -1609,7 +1651,7 @@ function eventObservations(data){
  const old=data.records.filter(r=>r&&r.date&&Number(r.bristol)>=1&&Number(r.bristol)<=7&&!dates.has(r.date)&&!r.aggregateOfEvents);
  return {real,old};
 }
-function getRecordsInWindow(list,days,offset=0){const end=dateKey(addDays(new Date(),-offset)),start=dateKey(addDays(new Date(),-offset-days+1));return list.filter(e=>e.date>=start&&e.date<=end);}
+function getRecordsInWindow(list,days,offset=0){const end=dateKey(addDays(jgDiaryDay(),-offset)),start=dateKey(addDays(jgDiaryDay(),-offset-days+1));return list.filter(e=>e.date>=start&&e.date<=end);}
 function aggregate(list){
  return {total:list.length,hard:list.filter(e=>e.bristol<=2).length,mid:list.filter(e=>e.bristol>=3&&e.bristol<=4).length,type5:list.filter(e=>e.bristol===5).length,loose:list.filter(e=>e.bristol>=6).length,pain:list.filter(e=>e.pain>=2).length,flags:list.filter(e=>e.redFlags?.length).length,activeDays:new Set(list.map(e=>e.date)).size};
 }
@@ -1622,7 +1664,7 @@ function renderAgeGuide(data){
 }
 function renderTimeline(data){
  const {real}=eventObservations(data);const todayEvents=real.filter(e=>e.date===today()).sort((a,b)=>b.at.localeCompare(a.at));
- document.querySelector('#liveLocalClock').textContent=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'long',hour:'numeric',minute:'2-digit'}).format(new Date());
+ document.querySelector('#liveLocalClock').textContent=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'long',hour:'numeric',minute:'2-digit'}).format(jgDiaryDay());
  document.querySelector('#todayCountTitle').textContent=`오늘 배변 ${todayEvents.length}회 기록`;
  document.querySelector('#lastBowelTime').textContent=todayEvents.length?`마지막 기록 ${formatTime(todayEvents[0].at)}`:'아직 오늘 기록이 없어요.';
  document.querySelector('#eventCountBadge').textContent=`${todayEvents.length}건`;
@@ -1658,7 +1700,7 @@ function renderWeek(data){
  if(!insights.length)insights.push(a.total?'현재 기간 기록에서 뚜렷한 형태·불편 증상이 확인되지 않았어요.':'기록이 쌓이면 관찰 결과가 표시됩니다.');
  document.querySelector('#insightList').innerHTML=insights.slice(0,3).map((v,i)=>`<div class="insight-item"><span class="insight-bullet ${i===0?'yellow':i===1?'blue':'coral'}"></span><div><strong>${escapeHTML(v)}</strong></div></div>`).join('');
  document.querySelector('#legacyDataNote').textContent=old.length?`이전 버전에서 저장한 하루 요약 ${old.length}일은 보존했어요. 실제 배변 횟수와 혼합하지 않습니다.`:'';
- const bars=document.querySelector('#weekBars'),dates=Array.from({length:days},(_,i)=>addDays(new Date(),i-days+1));
+ const bars=document.querySelector('#weekBars'),dates=Array.from({length:days},(_,i)=>addDays(jgDiaryDay(),i-days+1));
  const counts=dates.map(d=>recent.filter(e=>e.date===dateKey(d)).length),scale=Math.max(1,...counts);
  bars.classList.toggle('monthly',days===30);
  bars.setAttribute('aria-label',`최근 ${days}일 배변 기록 횟수`);
@@ -1672,7 +1714,7 @@ function renderMonthCalendar(){
   const data=readData();
   const base=window.__jgCalendarCursor instanceof Date&&!Number.isNaN(window.__jgCalendarCursor.getTime())
    ? new Date(window.__jgCalendarCursor.getFullYear(),window.__jgCalendarCursor.getMonth(),1)
-   : new Date(new Date().getFullYear(),new Date().getMonth(),1);
+   : new Date(jgDiaryDay().getFullYear(),jgDiaryDay().getMonth(),1);
   window.__jgCalendarCursor=base;
   const year=base.getFullYear(),month=base.getMonth();
   const first=(new Date(year,month,1).getDay()+6)%7,max=new Date(year,month+1,0).getDate();
@@ -1753,17 +1795,17 @@ function renderMonthCalendar(){
   const nextBtn=document.getElementById('calendarNextMonth');
   if(prevBtn&&!prevBtn.dataset.bound){
     prevBtn.dataset.bound='true';
-    prevBtn.addEventListener('click',()=>{const c=window.__jgCalendarCursor||new Date();window.__jgCalendarCursor=new Date(c.getFullYear(),c.getMonth()-1,1);window.__jgCalendarSelectedDate=null;renderMonthCalendar();});
+    prevBtn.addEventListener('click',()=>{const c=window.__jgCalendarCursor||jgDiaryDay();window.__jgCalendarCursor=new Date(c.getFullYear(),c.getMonth()-1,1);window.__jgCalendarSelectedDate=null;renderMonthCalendar();});
   }
   if(nextBtn&&!nextBtn.dataset.bound){
     nextBtn.dataset.bound='true';
-    nextBtn.addEventListener('click',()=>{const c=window.__jgCalendarCursor||new Date();window.__jgCalendarCursor=new Date(c.getFullYear(),c.getMonth()+1,1);window.__jgCalendarSelectedDate=null;renderMonthCalendar();});
+    nextBtn.addEventListener('click',()=>{const c=window.__jgCalendarCursor||jgDiaryDay();window.__jgCalendarCursor=new Date(c.getFullYear(),c.getMonth()+1,1);window.__jgCalendarSelectedDate=null;renderMonthCalendar();});
   }
 }
 function renderFood(data){ renderPersonalAnalysis(data); }
 function renderReport(data){
  const {real,old}=eventObservations(data),recent=getRecordsInWindow(real,30),a=aggregate(recent);
- document.querySelector('#reportView .report-intro .eyebrow').textContent=new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long'}).format(new Date());
+ document.querySelector('#reportView .report-intro .eyebrow').textContent=new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long'}).format(jgDiaryDay());
  document.querySelector('#reportTotal').textContent=`${a.total}회`;
  document.querySelector('#reportDays').textContent=`기록이 있는 날 ${a.activeDays}/30일`;
  document.querySelector('#reportHard').textContent=`${a.hard}회`;
@@ -1774,12 +1816,12 @@ function renderReport(data){
  document.querySelector('#reportFlags').textContent=a.flags?`주의 증상 포함 ${a.flags}회 · 의료기관 상담 권장`:'주의 증상 체크 기록 없음 (미기록·미선택 시 실제 증상 여부 확인 불가)';
  const bar=document.querySelector('#typeDistribution');
  bar.innerHTML=a.total?[[a.hard,'hard'],[a.mid,'mid'],[a.type5,'type5'],[a.loose,'loose']].map(([n,cls])=>`<span class="${cls}" style="width:${n/a.total*100}%" title="${cls}: ${n}회"></span>`).join(''):'<span class="empty" style="width:100%"></span>';
- const days=Array.from({length:30},(_,i)=>addDays(new Date(),i-29)),counts=days.map(d=>real.filter(e=>e.date===dateKey(d)).length),scale=Math.max(1,...counts);
+ const days=Array.from({length:30},(_,i)=>addDays(jgDiaryDay(),i-29)),counts=days.map(d=>real.filter(e=>e.date===dateKey(d)).length),scale=Math.max(1,...counts);
  document.querySelector('#monthBars').innerHTML=days.map((d,i)=>`<div class="month-col" title="${dateKey(d)}: ${counts[i]}건"><i style="height:${counts[i]/scale*100}%"></i></div>`).join('');
  document.querySelector('#reportLegacyNote').textContent=old.length?`이전 버전의 일일 요약 ${old.length}일은 배변 사건 통계에 포함하지 않았어요.`:'';
  renderFood(data);
 }
-function refreshAllViews(){const data=readData();applyAppearance(data.profile);renderFoodLife(data);renderAgeGuide(data);renderTimeline(data);renderSafetyFeedback(data);renderWeek(data);renderMonthCalendar();renderReport(data);document.querySelector('#dashboardView .page-intro .eyebrow').textContent=new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date());}
+function refreshAllViews(){const data=readData();applyAppearance(data.profile);renderFoodLife(data);renderAgeGuide(data);renderTimeline(data);renderSafetyFeedback(data);renderWeek(data);renderMonthCalendar();renderReport(data);document.querySelector('#dashboardView .page-intro .eyebrow').textContent=new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(jgDiaryDay());}
 function navigate(view){if(view==='foodlife')view='meal';if(view==='week')window.__jangBowelPeriod=window.__jangBowelPeriod||7;if(view==='adminSupport'&&!window.__jangilgiAdminSession?.())return;const target=document.querySelector(`#${view}View`);if(!target)return;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active-view',x===target));document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.view===view));document.querySelector('#pageTitle').textContent={support:'소통 센터',adminSupport:'관리자 운영 센터',dashboard:'홈',reference:'참고 정보',record:'배변 기록',foodlife:'식사 기록',meal:'식사 기록 작성',mealDay:'식사 기록 조회',lifestyle:'생활 기록',analysis:'개인별 분석',lab:'생활 습관 실험실',labLog:'실험 로그',bowelHistory:'오늘 배변 기록',foodHistory:'식사 기록 통계',week:'배변 통계',report:'월간 리포트',settings:'설정'}[view]||'장일기';document.querySelector('.sidebar')?.classList.remove('open');closeAccountMenu();window.__jangilgiScreen?.(view,0);if(view==='support')window.__jangilgiLoadOwnSupport?.();}
 async function saveAge(age){if(age&&!ageGuides[age])return;const data=readData();data.profile.ageGroup=age||null;data.profile.displayName=String(document.querySelector('#settingsDisplayName')?.value||'').trim().slice(0,30);if(!data.profile.displayName){showToast('이름 또는 닉네임을 입력해 주세요.');return;}data.profile.onboardingComplete=!!data.profile.ageGroup;const sex=document.querySelector('#settingsGender');if(sex)data.profile.gender=sex.value;if(await writeData(data)){adoptCloudData(data,cloudUserEmail);showToast('프로필을 업데이트했어요.');}}
 const THEMES=['leaf','cream','ocean','lavender','rose','graphite'], BACKGROUNDS=['plain','soft','dots'];
@@ -2379,7 +2421,7 @@ function covered(segments,start,end){
  }
  return cursor<=start;
 }
-function prepareAnalysisRows(data,days,now=Date.now()){
+function prepareAnalysisRows(data,days,now=jgDiaryNow()){
  const cutoff=now-days*24*ANALYSIS_HOUR,events=[...(data.events||[])].filter(e=>Number.isFinite(Date.parse(e.at))&&Date.parse(e.at)>=cutoff&&Date.parse(e.at)<=now&&Number(e.bristol)>=1&&Number(e.bristol)<=7).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
  const meals=timedMeals(data),segments=mealCoverageIntervals(data);
  return {events,meals,segments,lagRows:ANALYSIS_LAGS.map(lag=>{
@@ -2390,7 +2432,7 @@ function prepareAnalysisRows(data,days,now=Date.now()){
   })};
  })};
 }
-function recentChange(data,now=Date.now()){
+function recentChange(data,now=jgDiaryNow()){
  const all=(data.events||[]).filter(e=>Number.isFinite(Date.parse(e.at))&&Date.parse(e.at)<=now);
  const recent=all.filter(e=>Date.parse(e.at)>=now-30*24*ANALYSIS_HOUR);
  const before=all.filter(e=>Date.parse(e.at)<now-30*24*ANALYSIS_HOUR&&Date.parse(e.at)>=now-90*24*ANALYSIS_HOUR);
@@ -2546,7 +2588,7 @@ function jg14Confounding(rows,spec,win,daily,mealContext){
  }
  return warnings;
 }
-function analyzeLifestylePatterns(data,days,now=Date.now()){
+function analyzeLifestylePatterns(data,days,now=jgDiaryNow()){
  const cutoff=now-days*24*ANALYSIS_HOUR,dayEvents=new Map(),daily=jgLifestyleByDay(data);
  for(const event of data?.events||[]){
   const at=Date.parse(event?.at),type=Number(event?.bristol);
@@ -2744,7 +2786,7 @@ function renderLifestylePatterns(data,days,pane){
   section.querySelectorAll('[data-jg1812-window-panel]').forEach(el=>el.hidden=el.dataset.jg1812WindowPanel!==btn.dataset.jg1812Window);
  };
 }
-function analyzeFoodPatterns(data,days,now=Date.now()){
+function analyzeFoodPatterns(data,days,now=jgDiaryNow()){
  const prepared=prepareAnalysisRows(data,days,now),results=[];
  for(const item of prepared.lagRows){
   const rows=item.rows;if(rows.length<16)continue;
@@ -3153,8 +3195,8 @@ initialize=function(){originalInitializeBeforeAnalysis();initPersonalAnalysis();
  function homeStats(data){
   const records=eventObservations(data).real;
   const meals=timedMeals(data);
-  const key=today(),mealHomeDays=data.profile?.homeMealTrendDays===30?30:7,mealHistoryDays=window.__jangMealPeriod===30?30:7,mealHomeStart=dateKey(addDays(new Date(),1-mealHomeDays)),mealHistoryStart=dateKey(addDays(new Date(),1-mealHistoryDays));
-  const todayB=records.filter(e=>e.date===key);const selectedDays=readData().profile?.homeTrendDays===30?30:7;const start=dateKey(addDays(new Date(),1-selectedDays));const weekB=records.filter(e=>e.date>=start&&e.date<=key);
+  const key=today(),mealHomeDays=data.profile?.homeMealTrendDays===30?30:7,mealHistoryDays=window.__jangMealPeriod===30?30:7,mealHomeStart=dateKey(addDays(jgDiaryDay(),1-mealHomeDays)),mealHistoryStart=dateKey(addDays(jgDiaryDay(),1-mealHistoryDays));
+  const todayB=records.filter(e=>e.date===key);const selectedDays=readData().profile?.homeTrendDays===30?30:7;const start=dateKey(addDays(jgDiaryDay(),1-selectedDays));const weekB=records.filter(e=>e.date>=start&&e.date<=key);
   const todayMeals=meals.filter(m=>dateKey(m.at)===key);const weekMeals=meals.filter(m=>dateKey(m.at)>=mealHomeStart&&dateKey(m.at)<=key);const historyMeals=meals.filter(m=>dateKey(m.at)>=mealHistoryStart&&dateKey(m.at)<=key);
   const lifeRecord=foodLifeRecord(data,key);
   const habits=HABIT_LABELS.filter(h=>lifeRecord?.lifestyle?.[h.key]!=null);
@@ -3172,7 +3214,7 @@ initialize=function(){originalInitializeBeforeAnalysis();initPersonalAnalysis();
   const recentMeals=historyMeals.slice().sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
   mealPeriodTabs.querySelectorAll('[data-meal-period]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.mealPeriod)===mealHistoryDays)));
   mealHistorySummary.innerHTML=`<strong>최근 ${mealHistoryDays}일 식사 ${recentMeals.length}끼</strong><span>기록된 날짜 ${new Set(recentMeals.map(m=>dateKey(m.at))).size}일 / ${mealHistoryDays}일 · 기록이 없는 날은 미섭취로 간주하지 않습니다.</span>`;
-  const mealDates=Array.from({length:mealHistoryDays},(_,i)=>addDays(new Date(),i-mealHistoryDays+1));
+  const mealDates=Array.from({length:mealHistoryDays},(_,i)=>addDays(jgDiaryDay(),i-mealHistoryDays+1));
   const mealCounts=mealDates.map(d=>recentMeals.filter(m=>dateKey(m.at)===dateKey(d)).length);
   const mealScale=Math.max(1,...mealCounts);
   mealHistoryBars.classList.toggle('monthly',mealHistoryDays===30);
@@ -3303,6 +3345,15 @@ initialize=function(){originalInitializeBeforeAnalysis();initPersonalAnalysis();
       <form id="vaultRecoverForm"><label class="auth-field">복구 키<input id="vaultRecoverKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="복구 키 64자리"></label><label class="auth-field">현재 로그인 비밀번호<input id="vaultRecoverPassword" type="password" autocomplete="current-password" required></label><button class="auth-main-btn" type="submit">복구 키로 내 기록 열기</button></form>
       <div class="auth-actions"><button type="button" id="vaultRecoveryBack">뒤로</button><button type="button" id="vaultRecoveryLogout">로그아웃</button></div>
     </section>
+
+    <details id="jgPersonaPicker">
+      <summary>페르소나</summary>
+      <p>로그인 없이 가상 기록과 개인별 분석을 볼 수 있어요.</p>
+      <div class="jg-persona-choices">
+        <a href="?persona=jihoo"><strong>지후</strong><small>고1 학생 · 60일 기록</small></a>
+        <a href="?persona=seoyun"><strong>서윤</strong><small>32세 사무직 · 120일 기록</small></a>
+      </div>
+    </details>
     <p id="authFeedback" class="auth-feedback" role="alert"></p>
   </div>
 </div>
@@ -4266,7 +4317,9 @@ async function keyStore(uid,key){try{const db=await idbOpen();await new Promise(
 async function keyLoad(uid){try{const db=await idbOpen();const value=await new Promise((res,rej)=>{const tx=db.transaction('keys','readonly');const r=tx.objectStore('keys').get(uid);r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error);});db.close();return value;}catch{return null;}}
 async function keyDelete(uid){try{const db=await idbOpen();await new Promise((res,rej)=>{const tx=db.transaction('keys','readwrite');tx.objectStore('keys').delete(uid);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});db.close();}catch{}}
 const missing=Object.values(conf).some(v=>!v||String(v).includes('PASTE_'));
-if(missing)showPanel('authSetup');
+if(jgPersona){
+ // Public personas never initialize Firebase Auth or open a user vault.
+}else if(missing)showPanel('authSetup');
 else if(!globalThis.isSecureContext||!crypto?.subtle){showPanel('authLoading');tell('암호화 기능은 HTTPS 또는 localhost에서만 작동해요. 사이트를 안전한 주소로 열어 주세요.');}
 else{
  try{
@@ -5563,7 +5616,7 @@ function render(data){if(!data||!data.records||!data.events)return;
  const label={bowel:'배변',meal:'식사',life:'생활'}[mode];
  const routeId={bowel:'bowelStats',meal:'foodHistory',life:'lifeStats'}[mode];
  const items={bowel:events,meal:meals,life:life}[mode];
- const start=dateKey(addDays(new Date(),1-span));const end=dateKey(new Date());
+ const start=dateKey(addDays(jgDiaryDay(),1-span));const end=dateKey(jgDiaryDay());
  const active=items.filter(v=>v.date>=start&&v.date<=end);
  const title=$('dashboardView').querySelector('.jg181-week-panel .jg181-panel-head strong');
  if(title)title.textContent=`▥ 최근 ${span}일 ${label} 통계`;
@@ -5571,10 +5624,10 @@ function render(data){if(!data||!data.records||!data.events)return;
  const subtitle=$('dashboardView').querySelector('.jg181-week-sub');
  if(subtitle)subtitle.textContent=`${label} 기록 ${active.length}건 · 기록한 날 ${new Set(active.map(v=>v.date)).size}일 / ${span}일 · 미기록일은 기록 없음으로만 표시해요.`;
  let counts=[],days=[];
- for(let i=0;i<span;i++){const d=addDays(new Date(),i-span+1);const key=dateKey(d);counts.push(active.filter(v=>v.date===key).length);days.push(span===7?'일월화수목금토'[d.getDay()]:((i%5===0||i===span-1)?`${d.getMonth()+1}/${d.getDate()}`:'·'));}
+ for(let i=0;i<span;i++){const d=addDays(jgDiaryDay(),i-span+1);const key=dateKey(d);counts.push(active.filter(v=>v.date===key).length);days.push(span===7?'일월화수목금토'[d.getDay()]:((i%5===0||i===span-1)?`${d.getMonth()+1}/${d.getDate()}`:'·'));}
  const chart=$('jg181-week-chart');chart.classList.toggle('jg194-month',span===30);
  const max=Math.max(1,...counts);
- chart.innerHTML=counts.map((n,i)=>`<div class="jg181-week-day" title="${dateKey(addDays(new Date(),i-span+1))}: ${label} ${n}건"><div class="jg181-bar-holder"><div class="jg181-bar" style="height:${n?Math.max(12,Math.round(100*n/max)):0}%"></div></div><span>${days[i]}</span><span class="jg184-count">${n||'·'}</span></div>`).join('');
+ chart.innerHTML=counts.map((n,i)=>`<div class="jg181-week-day" title="${dateKey(addDays(jgDiaryDay(),i-span+1))}: ${label} ${n}건"><div class="jg181-bar-holder"><div class="jg181-bar" style="height:${n?Math.max(12,Math.round(100*n/max)):0}%"></div></div><span>${days[i]}</span><span class="jg184-count">${n||'·'}</span></div>`).join('');
  let profileName=String(data.profile?.displayName||'').trim();const name=$('jg181-greeting-name');if(name)name.textContent=profileName?profileName+'님!':'장일기님!';
 }
 // Keep the original data-update pipeline; the new visual layer is a read-only projection.
@@ -6357,9 +6410,9 @@ for(const [kind,id] of [['bowel','bowelStats'],['life','lifeStats']]){
  parents.after(view);views[kind]=view;window['__jg194_'+kind+'Days']=7;
  view.querySelectorAll('[data-jg194-period]').forEach(btn=>btn.addEventListener('click',()=>{window['__jg194_'+kind+'Days']=Number(btn.dataset.jg194Period)===30?30:7;draw(readData(),kind);}));
 }
-const todayLocal=()=>dateKey(new Date());
+const todayLocal=()=>dateKey(jgDiaryDay());
 function dataset(data,kind,days){
- const end=todayLocal(),start=dateKey(addDays(new Date(),1-days));
+ const end=todayLocal(),start=dateKey(addDays(jgDiaryDay(),1-days));
  if(kind==='bowel')return eventObservations(data).real.filter(e=>e.date>=start&&e.date<=end).map(e=>({date:e.date,bristol:Number(e.bristol),pain:e.pain,flag:e.redFlags?.length||0}));
  if(kind==='life'){
   const map=new Map();
@@ -6370,7 +6423,7 @@ function dataset(data,kind,days){
  return timedMeals(data).filter(m=>dateKey(m.at)>=start&&dateKey(m.at)<=end).map(m=>({date:dateKey(m.at)}));
 }
 function plot(target,rows,days,kind){
- const dates=Array.from({length:days},(_,i)=>addDays(new Date(),i-days+1));
+ const dates=Array.from({length:days},(_,i)=>addDays(jgDiaryDay(),i-days+1));
  const nums=dates.map(d=>rows.filter(r=>r.date===dateKey(d)).length),scale=Math.max(1,...nums);
  const plotBox=target.querySelector('.jg194-chart');plotBox.classList.toggle('monthly',days===30);
  plotBox.setAttribute('aria-label',`최근 ${days}일 ${kinds[kind].title} 기록 일별 횟수`);
@@ -6942,5 +6995,73 @@ draw();
 #settingsView .jg1106-duration-choices button[aria-pressed="true"]{background:#e0f0df;border-color:#68a77c;color:#216542}
 @media(max-width:740px){#dashboardView .jg181-contact{padding:14px!important}#dashboardView .jg1106-contact-heading h2{font-size:16px!important}#labView .jg110-day{padding:7px 2px;min-height:51px}#labView .jg110-dates{gap:3px}#labLogView .jg110-stats{grid-template-columns:1fr}}
 </style>
+
+<script id="jg-persona-controller">
+if(jgPersona){
+ (function(){
+   const main = document.querySelector('.main-content');
+   const authGate = document.getElementById('authGate');
+   const loading = document.getElementById('authLoading');
+   loading.querySelector('h1').textContent = '페르소나 기록 불러오는 중';
+   const status = document.getElementById('authLoadingText');
+   status.textContent = jgPersona.name + '의 가상 기록을 열고 있어요.';
+   const readRoutes = new Set(['dashboard','bowelHistory','bowelStats','mealDay','foodHistory','lifestyle','lifestyleRead','lifeStats','analysis','week','calendar','report','reference','lab','labLog']);
+   const originalNavigate = navigate;
+   navigate = function(view){
+     const resolved = view === 'record' ? 'bowelHistory' : (view === 'meal' || view === 'foodlife' ? 'mealDay' : view);
+     if(readRoutes.has(resolved)) return originalNavigate(resolved);
+   };
+
+   const hero = document.querySelector('.jg181-hero-copy');
+   hero.querySelector('h1').textContent = jgPersona.name + '의 장일기';
+   hero.querySelector('p:last-child').textContent = '날짜별 기록을 둘러보고 건강 인사이트에서 분석 결과를 확인해 보세요.';
+   document.querySelector('.jg181-action-row').setAttribute('aria-label','가상 기록 조회');
+   const cards = {
+     meal: {route:'mealDay', title:'식사 기록', description:'먹은 음식과 식사 시각을 살펴보세요.'},
+     bowel: {route:'bowelHistory', title:'배변 기록', description:'대변 형태와 함께 남긴 내용을 살펴보세요.'},
+     life: {route:'lifestyleRead', title:'생활 기록', description:'수분 섭취, 수면, 스트레스 기록을 살펴보세요.'},
+   };
+   for(const card of document.querySelectorAll('.jg181-action-card[data-kind]')){
+     const item = cards[card.dataset.kind];
+     if(!item) continue;
+     card.dataset.imageRoute = item.route;
+     card.querySelector('strong').textContent = item.title;
+     card.querySelector('.jg181-action-description').textContent = item.description;
+     card.querySelector('.jg181-action-cta').textContent = '기록 보기';
+   }
+
+   async function openPersona(){
+     try{
+       const response = await fetch('/persona-' + jgPersona.id + '.json', {credentials:'omit', cache:'no-cache'});
+       if(!response.ok) throw new Error('Persona fixture unavailable');
+       const data = validateJangJsonBackup(await response.json());
+       if(data.profile.displayName !== jgPersona.name) throw new Error('Unexpected persona');
+       data.profile.analysisDays = jgPersona.analysisDays;
+       jgPersonaData = data;
+       document.getElementById('jgPersonaName').textContent = jgPersona.name + ' · 가상 기록';
+       document.getElementById('jgPersonaReference').textContent = '조회 전용 · 기준일 ' + jgPersona.reference;
+       document.querySelector('#jgPersonaBar [data-persona-link="' + jgPersona.id + '"]').setAttribute('aria-current','true');
+       const bar = document.getElementById('jgPersonaBar');
+       main.querySelector('.topbar').after(bar);
+       bar.hidden = false;
+       refreshAllViews();
+       navigate('dashboard');
+       document.documentElement.dataset.personaReady = 'true';
+       authGate.hidden = true;
+     }catch(error){
+       jgPersonaData = null;
+       loading.querySelector('h1').textContent = '페르소나 기록을 열지 못했어요';
+       status.textContent = '아래에서 다른 페르소나를 선택하거나 새로고침해 주세요.';
+       document.getElementById('jgPersonaPicker').open = true;
+       console.error('Could not open persona', error);
+     }
+   }
+
+   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openPersona, {once:true});
+   else openPersona();
+ })();
+}
+</script>
+
 </body>
 </html>
