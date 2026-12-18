@@ -1195,7 +1195,7 @@ html[data-persona] :is(.account-menu-holder,[data-image-account],[data-image-exp
   <div><strong id="jgPersonaName"></strong> <span id="jgPersonaReference"></span></div>
   <nav aria-label="페르소나 전환">
     <a href="?persona=jihoo" data-persona-link="jihoo">지후</a>
-    <a href="?persona=seoyun" data-persona-link="seoyun">서윤</a>
+    <a href="?persona=harin" data-persona-link="harin">하린</a>
     <a href="/">종료</a>
   </nav>
 </div>
@@ -1439,7 +1439,7 @@ html[data-persona] :is(.account-menu-holder,[data-image-account],[data-image-exp
 
 const jgPersonaOptions = Object.freeze({
   jihoo: Object.freeze({id:'jihoo', name:'지후', reference:'2026-12-16', analysisDays:60}),
-  seoyun: Object.freeze({id:'seoyun', name:'서윤', reference:'2026-10-31', analysisDays:180}),
+  harin: Object.freeze({id:'harin', name:'하린', reference:'2026-12-16', analysisDays:90}),
 });
 const jgPersonaKey = new URLSearchParams(location.search).get('persona');
 const jgPersona = Object.hasOwn(jgPersonaOptions, jgPersonaKey) ? jgPersonaOptions[jgPersonaKey] : null;
@@ -3351,7 +3351,7 @@ initialize=function(){originalInitializeBeforeAnalysis();initPersonalAnalysis();
       <p>로그인 없이 가상 기록과 개인별 분석을 볼 수 있어요.</p>
       <div class="jg-persona-choices">
         <a href="?persona=jihoo"><strong>지후</strong><small>고1 학생 · 60일 기록</small></a>
-        <a href="?persona=seoyun"><strong>서윤</strong><small>32세 사무직 · 120일 기록</small></a>
+        <a href="?persona=harin"><strong>하린</strong><small>고등학생 · 90일 기록</small></a>
       </div>
     </details>
     <p id="authFeedback" class="auth-feedback" role="alert"></p>
@@ -6725,7 +6725,7 @@ function drawRecommendations(data){
   <div class="jg1106-reason"><strong>확인하려는 변화</strong><p>${E(focusLabel(r.targetOutcome||''))}</p></div>
   <div class="jg1106-reason"><strong>추천 이유가 된 분석</strong><p>${E(r.why)}</p></div>
   <div class="jg1106-action"><strong>해볼 행동</strong><p>${E(t.action)}</p></div>
-  <div class="jg110-rec-actions"><button type="button" class="jg110-primary" data-jg110-start="${r.id}" data-jg110-index="${index}" ${active||data.demo||warning?'disabled':''}>${active?'진행 중인 실험 있음':data.demo?'데모에서는 시작 불가':warning?'상담 안내 우선':`${days}일 실험 시작`}</button><button type="button" class="jg110-textbtn" data-jg110-open-analysis="${E(r.analysisTab||'water')}" data-jg110-window="${E(r.windowId||'')}" data-jg110-outcome="${E(r.outcomeId||'')}" data-jg110-recent="${E(r.recentMetric||'')}">원본 분석</button></div>
+  <div class="jg110-rec-actions">${jgPersona?'':`<button type="button" class="jg110-primary" data-jg110-start="${r.id}" data-jg110-index="${index}" ${active||data.demo||warning?'disabled':''}>${active?'진행 중인 실험 있음':data.demo?'데모에서는 시작 불가':warning?'상담 안내 우선':`${days}일 실험 시작`}</button>`}<button type="button" class="jg110-textbtn" data-jg110-open-analysis="${E(r.analysisTab||'water')}" data-jg110-window="${E(r.windowId||'')}" data-jg110-outcome="${E(r.outcomeId||'')}" data-jg110-recent="${E(r.recentMetric||'')}">원본 분석</button></div>
   <details class="jg110-more"><summary>판단의 한계와 참고 근거</summary><div class="jg110-more-body"><p>${E(r.evidence)}</p><p>${E(t.basis)}</p>${sourceBlock(r.id)}</div></details>
  </article>`;};
  root.innerHTML=(warning?'<div class="jg110-caution"><strong>최근 주의 증상 기록이 있어요.</strong> 실험보다 보호자 또는 의료진과 상담을 먼저 고려해 주세요.</div>':'')+
@@ -6764,8 +6764,12 @@ function drawStopped(data){
   (sufficient?`<p class="jg110-stopped-explanation">중단한 날짜(${E(cutoff)})까지 실천한 기록과 배변 기록을 비교했어요.</p>${reviewHTML(data,lab)}`:
   `<p class="jg110-stopped-explanation">실험을 중단했어요. 비교할 자료가 부족해 변화 결과는 표시하지 않았어요. 실천 확인 2일 이상, 실험 전·중 각각 해당 배변 기록 3건 이상이 필요해요. 중단한 실험은 로그에 저장하지 않아요.</p>`);
 }
+function readLabData(){
+ if(jgPersona) return jgPersonaData ? readData() : null;
+ return window.__jangilgiSecurityRead?.();
+}
 function draw(){
- const d=window.__jangilgiSecurityRead?.();
+ const d=readLabData();
  if(!d){$('jg110-recommendation-list').innerHTML=empty('로그인 후 개인 추천을 확인할 수 있어요.');$('jg110-active-content').innerHTML='';$('jg110-history-content').innerHTML=empty('로그인 후 실험 기록을 확인할 수 있어요.');$('jg110-lab-active').hidden=true;$('jg110-lab-recommendations').hidden=false;$('jg110-lab-stopped-result').hidden=true;return;}
  const active=!!activeLab(d);
  if(active)justStoppedLab=null;
@@ -6775,7 +6779,7 @@ function draw(){
  drawActive(d);drawRecommendations(d);drawHistory(d);drawStopped(d);
 }
 let saving=false;
-async function update(op){if(saving)return false;const d=window.__jangilgiSecurityRead?.();if(!d){showToast('먼저 로그인해 주세요.');return false;}if(d.demo){showToast('데모 기록은 실험 결과에 저장하지 않아요.');return false;}if(!d.profile)d.profile={};d.profile.labExperiments=labs(d);try{saving=true;const changed=op(d.profile.labExperiments);if(!changed)return false;const saved=await window.__jangilgiSecurityWrite(d);if(saved){refreshAllViews();draw();}else draw();return !!saved;}finally{saving=false;}}
+async function update(op){if(saving||jgPersona)return false;const d=window.__jangilgiSecurityRead?.();if(!d){showToast('먼저 로그인해 주세요.');return false;}if(d.demo){showToast('데모 기록은 실험 결과에 저장하지 않아요.');return false;}if(!d.profile)d.profile={};d.profile.labExperiments=labs(d);try{saving=true;const changed=op(d.profile.labExperiments);if(!changed)return false;const saved=await window.__jangilgiSecurityWrite(d);if(saved){refreshAllViews();draw();}else draw();return !!saved;}finally{saving=false;}}
 $('labView').addEventListener('click',async ev=>{
  const analysisLink=ev.target.closest('[data-jg110-open-analysis]');
  if(analysisLink){
@@ -6787,7 +6791,8 @@ $('labView').addEventListener('click',async ev=>{
    }
    if(tab==='recent'&&analysisLink.dataset.jg110Recent)jg191State.recentMetric=analysisLink.dataset.jg110Recent;
    navigate('analysis');
-   renderPersonalAnalysis(window.__jangilgiSecurityRead?.()||{profile:{},events:[],records:[]});
+   const data=readLabData();
+   if(data)renderPersonalAnalysis(data);
    return;
  }
  const dismiss=ev.target.closest('[data-jg110-dismiss-stopped]');if(dismiss){justStoppedLab=null;draw();return;}
@@ -7011,6 +7016,11 @@ if(jgPersona){
      const resolved = view === 'record' ? 'bowelHistory' : (view === 'meal' || view === 'foodlife' ? 'mealDay' : view);
      if(readRoutes.has(resolved)) return originalNavigate(resolved);
    };
+
+   const personaLabIntro = document.querySelector('#labView header p');
+   personaLabIntro.textContent = '가상 기록의 분석에서 나온 실험 추천과 이유를 살펴볼 수 있어요.';
+   const personaLabNote = document.querySelector('#labView .jg1106-lab-note');
+   personaLabNote.textContent = '발표용 실험실은 조회 전용이에요. 기록에 나타난 연관성은 원인을 뜻하지 않아요.';
 
    const hero = document.querySelector('.jg181-hero-copy');
    hero.querySelector('h1').textContent = jgPersona.name + '의 장일기';
