@@ -1290,7 +1290,7 @@ html[data-persona] :is(.account-menu-holder,[data-image-account],[data-image-exp
 </section>
 <section class="view" id="changeView" aria-label="변화 분석"><div id="changeContent"></div></section>
 <section class="view" id="labView" aria-label="생활 습관 실험실">
- <header class="jg110-top"><div><div class="eyebrow">HABIT LAB · v1.11.1</div><h1>생활 습관 <em>실험실</em></h1><p>분석에서 발견한 변화에 맞춰 작은 실험을 해보세요.</p></div><button type="button" class="jg110-outline" data-view="analysis">← 개인 분석 보기</button></header>
+ <header class="jg110-top"><div><div class="eyebrow">HABIT LAB · v1.11.2</div><h1>생활 습관 <em>실험실</em></h1><p>분석에서 발견한 변화에 맞춰 작은 실험을 해보세요.</p></div><button type="button" class="jg110-outline" data-view="analysis">← 개인 분석 보기</button></header>
  <div class="jg110-main">
   <section id="jg110-lab-stopped-result" class="jg110-section" hidden aria-live="polite"></section>
   <section id="jg110-lab-active" class="jg110-section" hidden><div class="jg110-section-title"><div><span class="section-kicker">IN PROGRESS</span><h2>내가 선택한 실험</h2></div><small>해본 날만 체크</small></div><div id="jg110-active-content" aria-live="polite"></div></section>
@@ -6750,7 +6750,7 @@ function recommendations(data){
  // Look for a recent deterioration, not simply the largest historical difference.
  const recent=changes.filter(x=>x.diff>0&&x.back<=14).map(x=>({c:x,f:dcRanked(report,x)[0]})).find(x=>x.f&&x.c.diff>=.25);
  const changeReco=({c,f})=>({id:f.id,kind:'preliminary',analysisTab:'change',targetOutcome:c.id,recentMetric:c.id+'|'+c.from,
-   why:dcPeriod(c)+'에 '+dcFactorName(f)+'이 '+(f.delta>0?'늘었고':'줄었고')+', '+dcNames[c.id]+'의 기록도 달라졌어요.',
+   why:dcPeriod(c)+'에 '+dcFactorName(f)+(f.id==='meals'?'가 ':'이 ')+(f.delta>0?'늘었고':'줄었고')+', '+dcNames[c.id]+'의 기록도 달라졌어요.',
    evidence:'같은 시기에 달라진 기록을 바탕으로 제안했어요. 원인이나 실험 효과를 확정할 수는 없어요.'});
  const ranked=analyzeLifestylePatterns(data,days).flatMap(h=>jg191RankedCandidates(h).filter(r=>{
    const o=r.outcome,d=o.discovery,v=o.later;
