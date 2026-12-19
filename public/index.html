@@ -1198,6 +1198,9 @@ html[data-persona] :is(.account-menu-holder,[data-image-account],[data-image-exp
   <nav aria-label="페르소나 전환">
     <a href="?persona=jihoo" data-persona-link="jihoo">지후</a>
     <a href="?persona=harin" data-persona-link="harin">하린</a>
+    <a href="?persona=yuna" data-persona-link="yuna">유나</a>
+    <a href="?persona=doyun" data-persona-link="doyun">도윤</a>
+    <a href="?persona=minseo" data-persona-link="minseo">민서</a>
     <a href="/">종료</a>
   </nav>
 </div>
@@ -1443,6 +1446,9 @@ html[data-persona] :is(.account-menu-holder,[data-image-account],[data-image-exp
 const jgPersonaOptions = Object.freeze({
   jihoo: Object.freeze({id:'jihoo', name:'지후', reference:'2026-12-16', analysisDays:60}),
   harin: Object.freeze({id:'harin', name:'하린', reference:'2026-12-16', analysisDays:90}),
+  yuna: Object.freeze({id:'yuna', name:'유나', reference:'2026-12-16', analysisDays:60}),
+  doyun: Object.freeze({id:'doyun', name:'도윤', reference:'2026-12-16', analysisDays:60}),
+  minseo: Object.freeze({id:'minseo', name:'민서', reference:'2026-12-16', analysisDays:90}),
 });
 const jgPersonaKey = new URLSearchParams(location.search).get('persona');
 const jgPersona = Object.hasOwn(jgPersonaOptions, jgPersonaKey) ? jgPersonaOptions[jgPersonaKey] : null;
@@ -2937,7 +2943,7 @@ function renderChangeAnalysis(data){
  const c=options.find(c=>c.id+'|'+c.from===dcFocus)||options[0];dcFocus=null;
  const end=jgPersona?.reference||dateKey(new Date(jgDiaryNow()).toISOString()),reco=window.__jgLabRecommendation?.(data,c);
  root.innerHTML='<header class="dc-heading"><h1>변화 분석</h1></header>';
- const lab=()=>`<article class="dc dc-next"><div><small>생활 실험 추천</small><h3>${jg191Esc(reco?.title||'생활 기록 살펴보기')}</h3><p>${jg191Esc(reco?.action||'기록을 이어가며 배변 상태를 확인해 보세요.')}</p></div><button id="dcLab" class="dc-primary">${reco?.active?'진행 중인 실험 보기':'실험 하러 가기'} →</button></article>`;
+ const lab=()=>`<article class="dc dc-next"><div><small>생활 실험 추천</small><h3>${jg191Esc(reco?.title||'생활 기록 살펴보기')}</h3><p>${jg191Esc(reco?.reason||reco?.action||'기록을 이어가며 배변 상태를 확인해 보세요.')}</p></div><button id="dcLab" class="dc-primary">${reco?.active?'진행 중인 실험 보기':'실험 하러 가기'} →</button></article>`;
  if(!c){root.innerHTML+=`<article class="dc dc-hero"><h2>${report.now.length?'평소와 크게 달라진 점은 없어요.':'아직 변화를 확인할 기록이 부족해요.'}</h2><p>${report.now.length?'기록을 이어가며 몸의 상태를 살펴봐요.':'기록을 조금 더 쌓아보세요.'}</p></article>`+lab();root.querySelector('#dcLab').onclick=()=>navigate('lab');return;}
  const fs=dcRanked(report,c),colors=['#b16a2e','#7356a2','#3779ad'];
  const after=c.rows.filter(r=>r.d>c.last),post={n:after.length,x:after.reduce((n,r)=>n+r.y,0)};
@@ -3459,6 +3465,9 @@ initialize=function(){originalInitializeBeforeAnalysis();initPersonalAnalysis();
       <div class="jg-persona-choices">
         <a href="?persona=jihoo"><strong>지후</strong><small>고1 학생 · 60일 기록</small></a>
         <a href="?persona=harin"><strong>하린</strong><small>고등학생 · 90일 기록</small></a>
+        <a href="?persona=yuna"><strong>유나</strong><small>고등학생 · 60일 기록</small></a>
+        <a href="?persona=doyun"><strong>도윤</strong><small>고등학생 · 60일 기록</small></a>
+        <a href="?persona=minseo"><strong>민서</strong><small>고등학생 · 90일 기록</small></a>
       </div>
     </details>
     <p id="authFeedback" class="auth-feedback" role="alert"></p>
@@ -3731,7 +3740,7 @@ $('supportView').addEventListener('click',e=>{if(e.target.closest('[data-view="d
 </script>
 <script id="jangilgi-v110-addon">
 /* 장일기 v1.1.0: additive UI and profile options only. No changes to vault, Firebase, or record schema. */
-const JANGILGI_VERSION='1.11.1';
+const JANGILGI_VERSION='1.11.2';
 const JANGILGI_RELEASE_STEPS=[];
 
 /* old release steps (preserved in changelog below) */
@@ -3741,6 +3750,7 @@ const JG184_OLDER_RELEASE_STEPS=[
   ['v1.8.2 → v1.8.3 · JSON 형식 점검','기존 기록과 조리 특성·시각은 보존하며, 중복 식별자와 생활습관 값 등을 추가로 검사해요.']
 ];
 const JANGILGI_CHANGELOG=[
+ {version:'1.11.2',date:'2026-12-19',title:'반복되는 변화와 맞춤 실험',details:['최근 악화뿐 아니라 여러 기간에서 반복되는 생활 패턴으로 실험 추천','민서·도윤·유나 가상 기록 추가','모든 페르소나와 실제 사용자에게 공통 추천 기준 적용']},
  {version:'1.11.1',date:'2026-12-19',title:'변화 분석 간결화 및 범용 실험 추천',details:['가장 큰 변화와 관련 가능성이 있는 요인만 쉬운 문장과 그래프로 표시','뚜렷한 변화가 없거나 기록 부족인 경우에도 관찰 실험 제안','페르소나 실험 시작·실천·종료 지원 및 독립 저장']},
  {version:'1.11.0',date:'2026-12-19',title:'변화 분석과 요인 추적',details:['건강 인사이트와 분리된 변화 분석 메뉴','가장 크게 달라진 배변 형태를 우선 표시하고 생활·식사 요인과 변화 구간을 시계열 그래프로 추적','원인 후보별 이전·변화 중·이후 비교와 기록 부족 안내','생활 습관 실험실을 변화 분석과 연결']},
   {version:'1.10.6',date:'2026-11-03',title:'실험실 진행 흐름·실험 로그·기간 설정·업데이트 비교·홈 UI 수정',details:['개인 분석의 추천에서 확인할 변화와 추천 근거를 구분하고, 실험을 선택하지 않았을 때는 추천 목록만 표시','실험 진행 중에는 선택한 실험과 실천 체크를 맨 위에 표시하며 종료 후 추천 목록으로 복귀','별도 실험 로그 화면과 사이드바 메뉴를 신설해 완료·중단한 실험의 원래 추천 근거와 전후 기록을 확인','설정에서 실험 길이 7·14·21·28일을 선택하고 시작 당시 기간을 저장해 기존 7일 실험과 호환','홈 문의 카드의 아이콘과 제목이 같은 그리드 위치에 겹치던 규칙을 수정','업데이트 확인의 고정된 오래된 안내를 제거하고 GitHub main 배포 기준 이후 변경 내역을 누적 표시']},
@@ -6735,26 +6745,34 @@ function warningInRecent(data){const start=shift(today(),-13);return (data?.even
  * No independent checklist and no generic fallback cards.
  */
 const PERSONAL_OUTCOMES=new Set(['hard','loose','pain','strain']);
-function recommendations(data,selected){
- const report=diaryChanges(data,selectedAnalysisDays(data)),c=selected||dcChanges(report)[0];
- const candidates=c?dcRanked(report,c):[];
- if(candidates.length){
-  const f=candidates[0];
-  return [{id:f.id,kind:f.prior>=.1?'observed':'preliminary',analysisTab:'change',targetOutcome:c.id,recentMetric:c.id+'|'+c.from,
-   why:dcPeriod(c)+'에 '+dcFactorName(f)+'이 '+(f.delta>0?'늘었고':'줄었고')+', 배변 상태도 달라졌어요. '+(c.diff<0?'변화가 유지되는지 살펴봐요.':'이 습관과 배변 상태의 관계를 더 살펴봐요.'),
-   evidence:'함께 달라진 기록을 바탕으로 제안했어요. 원인이나 실험 효과를 확정할 수는 없어요.'}];
- }
- if(!c){
-  const findings=analyzeLifestylePatterns(data,selectedAnalysisDays(data));
-  const ranked=findings.flatMap(h=>jg191RankedCandidates(h).filter(r=>PERSONAL_OUTCOMES.has(r.outcome.id)&&r.outcome.diff>=.15&&r.outcome.exposedCount>=6&&r.outcome.otherCount>=6&&r.score>0).map(r=>({...r,habit:h.key}))).sort((a,b)=>Number(b.outcome.qualified)-Number(a.outcome.qualified)||b.score-a.score);
-  if(ranked.length){const r=ranked[0];return [{id:r.habit,kind:'observed',analysisTab:r.habit,windowId:r.panel.id,outcomeId:r.outcome.id,targetOutcome:r.outcome.id,why:jg14Sentence(r.panel,r.habit,r.outcome),evidence:'평소 기록에서 발견한 경향을 다시 살펴보는 실험이에요. 원인으로 확정하지 않아요.'}];}
- }
+function recommendations(data){
+ const days=selectedAnalysisDays(data),report=diaryChanges(data,days),changes=dcChanges(report),c=changes[0];
+ // Look for a recent deterioration, not simply the largest historical difference.
+ const recent=changes.filter(x=>x.diff>0&&x.back<=14).map(x=>({c:x,f:dcRanked(report,x)[0]})).find(x=>x.f&&x.c.diff>=.25);
+ const changeReco=({c,f})=>({id:f.id,kind:'preliminary',analysisTab:'change',targetOutcome:c.id,recentMetric:c.id+'|'+c.from,
+   why:dcPeriod(c)+'에 '+dcFactorName(f)+'이 '+(f.delta>0?'늘었고':'줄었고')+', '+dcNames[c.id]+'의 기록도 달라졌어요.',
+   evidence:'같은 시기에 달라진 기록을 바탕으로 제안했어요. 원인이나 실험 효과를 확정할 수는 없어요.'});
+ const ranked=analyzeLifestylePatterns(data,days).flatMap(h=>jg191RankedCandidates(h).filter(r=>{
+   const o=r.outcome,d=o.discovery,v=o.later;
+   return PERSONAL_OUTCOMES.has(o.id)&&o.diff>=.15&&r.score>0&&o.confound.length===0&&
+   d.exposedCount>=8&&d.otherCount>=8&&v.exposedCount>=4&&v.otherCount>=4&&d.diff>=.1&&v.diff>=.05;
+ }).map(r=>({...r,habit:h.key}))).sort((a,b)=>Number(b.outcome.qualified)-Number(a.outcome.qualified)||b.score-a.score);
+ const r=ranked[0];
+ // A validated repeated pattern is stronger than a single exploratory episode.
+ if(recent&&!r?.outcome.qualified)return [changeReco(recent)];
+ if(r)return [{id:r.habit,kind:r.outcome.qualified?'observed':'preliminary',analysisTab:r.habit,windowId:r.panel.id,outcomeId:r.outcome.id,targetOutcome:r.outcome.id,
+  why:jg14Sentence(r.panel,r.habit,r.outcome)+' 이후 기록에서도 같은 경향이 있었어요.',
+  evidence:'여러 기간의 비교 기록에서 같은 방향을 찾았어요. 아직 원인이라고 단정할 수는 없어요.'}];
+ // A replicated meal association can also suggest a record-based, non-restrictive trial.
+ const food=analyzeFoodPatterns(data,days).qualified.find(f=>f.full.exposed>=8&&f.full.other>=8&&f.full.diff>=.2);
+ if(food){const target=food.outcome.includes('1~2')?'hard':food.outcome.includes('6~7')?'loose':food.outcome.includes('복통')?'pain':food.outcome.includes('힘주기')?'strain':'';
+  if(target)return [{id:'meals',kind:'preliminary',analysisTab:'meal',targetOutcome:target,why:food.food+' 섭취 후 '+dcNames[target]+'의 기록이 더 자주 나타났어요.',evidence:'이후 기록에서도 비슷했어요. 음식을 제한하거나 원인으로 단정하지 않아요.'}];}
  const n=(data.events||[]).length;
  return [{id:'observe',kind:'observe',analysisTab:'change',targetOutcome:c?.id||'',recentMetric:c?c.id+'|'+c.from:'',
-  why:c?'배변 상태가 달라졌지만 함께 달라진 원인이 아직 뚜렷하지 않아요.':n<8?'기록이 적어서 아직 뚜렷한 관계를 찾기 어려워요.':'뚜렷한 변화나 원인 후보가 없어요. 평소의 상태를 더 알아봐요.',
+  why:c?'배변 상태가 달라졌지만 실험할 만큼 뚜렷한 원인 후보가 아직 없어요.':n<8?'기록이 적어서 아직 뚜렷한 관계를 찾기 어려워요.':'뚜렷한 변화나 원인 후보가 없어요. 평소의 상태를 더 알아봐요.',
   evidence:'원인이 있다고 가정하지 않고 생활과 배변 기록을 함께 모으는 관찰 실험이에요.'}];
 }
-window.__jgLabRecommendation=(data,c)=>{const active=activeLab(data);if(active)return {...TEMPLATES[active.templateId],active:true};const r=recommendations(data,c)[0];return TEMPLATES[r.id];};
+window.__jgLabRecommendation=(data,c)=>{const active=activeLab(data);if(active)return {...TEMPLATES[active.templateId],active:true};const r=recommendations(data)[0];return {...TEMPLATES[r.id],reason:r.why};};
 
 function sourceBlock(id){const url=SOURCES[id],template=TEMPLATES[id];return url?`<a href="${E(url)}" target="_blank" rel="noopener noreferrer">근거 자료: ${E(template.src)} ↗</a>`:`<small class="jg110-evidence">${E(template.src)} · 의학적 효과 주장 없음</small>`;}
 function empty(msg){return `<div class="jg110-empty">${E(msg)}</div>`;}
