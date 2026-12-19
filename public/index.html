@@ -1159,7 +1159,9 @@ html[data-persona]:not([data-persona-ready]) .app-shell{visibility:hidden}
 html[data-persona] :is(.account-menu-holder,[data-image-account],[data-image-expand="write"],[data-image-panel="write"],[data-image-route="settings"],[data-image-route="support"],[data-view="settings"],[data-view="support"],.jg181-contact,#exportHome,#editHistoryButton,#jgLifeEditButton,#foodlifeLifePanel,#legacyFoodDetails,#jgBowelInlineEditor,.jg-inline-edit,.event-edit,.event-delete,[data-meal-edit],[data-meal-delete],[data-day-meal-edit],[data-day-meal-delete],[data-jg110-start],[data-jg110-check],[data-jg110-stop],[data-jg110-finish]){display:none!important}
 </style>
 
-<style>.dc{padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;font-size:13px;line-height:1.7;overflow-wrap:anywhere}.dc h3{font-size:22px;letter-spacing:-.04em;color:var(--green);margin:8px 0}.dc-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin:6px 0;font-size:12px}.dc summary{cursor:pointer;font-weight:700}.dc small{color:var(--muted)}</style></head>
+<style>.dc{padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;font-size:13px;line-height:1.7;overflow-wrap:anywhere}.dc h3{font-size:22px;letter-spacing:-.04em;color:var(--green);margin:8px 0}.dc-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin:6px 0;font-size:12px}.dc summary{cursor:pointer;font-weight:700}.dc small{color:var(--muted)}</style><style>#changeView.active-view{display:block!important;overflow-y:auto!important;overflow-x:hidden!important;min-height:0}#changeContent{display:grid;gap:12px;padding:4px 2px 20px;max-width:1150px;margin:auto}#dcDetail{display:grid;gap:14px;min-width:0}.dc-heading h1{font-size:28px;letter-spacing:-.06em;color:var(--deep);margin:0 0 7px}.dc-heading p,.dc-heading small{color:var(--muted);margin:0;font-size:13px;line-height:1.7}.dc-select-row{display:flex;flex-wrap:wrap;gap:7px}.dc-select-row button{padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:12px;font-weight:700;color:var(--ink)}.dc-select-row button[aria-pressed=true]{color:#215e40;background:#e6f2e8;border-color:#83b393}.dc-hero{background:linear-gradient(115deg,#ebf5ec,var(--surface));padding:15px 20px}.dc h2{font-size:24px;margin:6px 0;color:var(--deep);letter-spacing:-.05em}.dc h3{margin:4px 0 12px;color:var(--deep);font-size:19px}.dc p{margin:8px 0;color:var(--muted);line-height:1.7}.dc-big{display:flex;align-items:center;gap:clamp(10px,3vw,36px);flex-wrap:wrap;margin:8px 0}.dc-big div{display:grid;gap:0}.dc-big strong{font-size:34px;color:#245d41;line-height:1.2}.dc-big span,.dc-big small{color:#667e70}.dc-big b{font-size:20px;color:#a2672e;background:#f9efd9;border-radius:10px;padding:8px 12px}.dc-arrow{font-size:25px}.dc-cause{border-left:4px solid #ba873e;background:var(--surface)}.dc-cause h3{font-size:23px}.dc-chart-head{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.dc-chart-head h3{margin-right:auto}.dc-chart-head label{font-size:12px;color:var(--muted)}.dc-chart-head select{border:1px solid var(--line);border-radius:9px;padding:8px;background:var(--surface);color:var(--ink);max-width:100%;font-size:13px}.dc-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:10px 0;color:var(--muted)}#dcChart{display:block;width:100%;height:232px;background:#fff;border-radius:8px}.dc-note{font-size:11px!important}.dc-evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.dc-evidence-grid>div{background:#f1f5ef;border-radius:10px;display:grid;gap:4px;padding:12px;color:#345643}.dc-evidence-grid small,.dc-evidence-grid span{font-size:11px}.dc-table{overflow:auto}.dc-table table{width:100%;border-collapse:collapse;min-width:420px;text-align:left;font-size:12px}.dc-table th,.dc-table td{padding:9px;border-bottom:1px solid var(--line);vertical-align:top}.dc-table button{text-align:left;color:#297149;text-decoration:underline;font-weight:700;font-size:12px}.dc-primary{padding:10px 15px;border-radius:10px;background:#31794c;color:#fff;font-weight:700}.dc summary{cursor:pointer;font-weight:700}@media(max-width:680px){.dc-evidence-grid{grid-template-columns:1fr}.dc-hero{padding:15px}.dc-big strong{font-size:28px}}
+</style>
+</head>
 <body>
 <div class="app-shell">
 <aside class="sidebar" aria-label="앱 빠른 메뉴">
@@ -1200,7 +1202,7 @@ html[data-persona] :is(.account-menu-holder,[data-image-account],[data-image-exp
   </nav>
 </div>
 <section class="view active-view" id="dashboardView">
-<aside id="releaseNotice" class="release-notice" aria-label="장일기 운영 공지"><div class="release-copy"><span class="release-icon" aria-hidden="true">📢</span><div><strong id="releaseHeadline">장일기 v1.10.7</strong><p id="releaseText"></p></div></div><div class="release-actions"><button type="button" id="releaseOpenGuide">변경 사항 보기</button><button type="button" id="releaseReload">↻ 새로고침</button></div></aside>
+<aside id="releaseNotice" class="release-notice" aria-label="장일기 운영 공지"><div class="release-copy"><span class="release-icon" aria-hidden="true">📢</span><div><strong id="releaseHeadline">장일기 v1.11.0</strong><p id="releaseText"></p></div></div><div class="release-actions"><button type="button" id="releaseOpenGuide">변경 사항 보기</button><button type="button" id="releaseReload">↻ 새로고침</button></div></aside>
 
 <div class="demo-banner" id="demoBanner"><span class="demo-dot"></span><div><strong>데모 기록</strong><span>예시 기록입니다. 실제 기록과 구분해 주세요.</span></div><button id="resetDemo">지우고 새로 시작</button></div>
 <div class="page-intro">
@@ -1283,8 +1285,9 @@ html[data-persona] :is(.account-menu-holder,[data-image-account],[data-image-exp
 
 <p class="foodlife-disclaimer">음식·생활 통계는 건강 점수나 질병 진단이 아니에요. 기록이 없으면 '섭취하지 않음'으로 간주하지 않습니다.</p>
 </section>
+<section class="view" id="changeView" aria-label="변화 분석"><div id="changeContent"></div></section>
 <section class="view" id="labView" aria-label="생활 습관 실험실">
- <header class="jg110-top"><div><div class="eyebrow">HABIT LAB · v1.10.7</div><h1>생활 습관 <em>실험실</em></h1><p>분석에서 발견한 변화에 맞춰 작은 실험을 해보세요.</p></div><button type="button" class="jg110-outline" data-view="analysis">← 개인 분석 보기</button></header>
+ <header class="jg110-top"><div><div class="eyebrow">HABIT LAB · v1.11.0</div><h1>생활 습관 <em>실험실</em></h1><p>분석에서 발견한 변화에 맞춰 작은 실험을 해보세요.</p></div><button type="button" class="jg110-outline" data-view="analysis">← 개인 분석 보기</button></header>
  <div class="jg110-main">
   <section id="jg110-lab-stopped-result" class="jg110-section" hidden aria-live="polite"></section>
   <section id="jg110-lab-active" class="jg110-section" hidden><div class="jg110-section-title"><div><span class="section-kicker">IN PROGRESS</span><h2>내가 선택한 실험</h2></div><small>해본 날만 체크</small></div><div id="jg110-active-content" aria-live="polite"></div></section>
@@ -1821,8 +1824,8 @@ function renderReport(data){
  document.querySelector('#reportLegacyNote').textContent=old.length?`이전 버전의 일일 요약 ${old.length}일은 배변 사건 통계에 포함하지 않았어요.`:'';
  renderFood(data);
 }
-function refreshAllViews(){const data=readData();applyAppearance(data.profile);renderFoodLife(data);renderAgeGuide(data);renderTimeline(data);renderSafetyFeedback(data);renderWeek(data);renderMonthCalendar();renderReport(data);document.querySelector('#dashboardView .page-intro .eyebrow').textContent=new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(jgDiaryDay());}
-function navigate(view){if(view==='analysis'&&!dcLink){Object.assign(jg191State,{tab:'recent',window:{},outcome:{},foodIndex:0,recentMetric:null});renderPersonalAnalysis(readData());}if(view==='foodlife')view='meal';if(view==='week')window.__jangBowelPeriod=window.__jangBowelPeriod||7;if(view==='adminSupport'&&!window.__jangilgiAdminSession?.())return;const target=document.querySelector(`#${view}View`);if(!target)return;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active-view',x===target));document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.view===view));document.querySelector('#pageTitle').textContent={support:'소통 센터',adminSupport:'관리자 운영 센터',dashboard:'홈',reference:'참고 정보',record:'배변 기록',foodlife:'식사 기록',meal:'식사 기록 작성',mealDay:'식사 기록 조회',lifestyle:'생활 기록',analysis:'개인별 분석',lab:'생활 습관 실험실',labLog:'실험 로그',bowelHistory:'오늘 배변 기록',foodHistory:'식사 기록 통계',week:'배변 통계',report:'월간 리포트',settings:'설정'}[view]||'장일기';document.querySelector('.sidebar')?.classList.remove('open');closeAccountMenu();window.__jangilgiScreen?.(view,0);if(view==='support')window.__jangilgiLoadOwnSupport?.();}
+function refreshAllViews(){const data=readData();applyAppearance(data.profile);renderFoodLife(data);renderAgeGuide(data);renderTimeline(data);renderSafetyFeedback(data);renderWeek(data);renderMonthCalendar();renderReport(data);if(document.getElementById('changeView')?.classList.contains('active-view'))renderChangeAnalysis(data);document.querySelector('#dashboardView .page-intro .eyebrow').textContent=new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(jgDiaryDay());}
+function navigate(view){if(view==='change')renderChangeAnalysis(readData());if(view==='analysis'&&!dcLink){Object.assign(jg191State,{tab:'recent',window:{},outcome:{},foodIndex:0,recentMetric:null});renderPersonalAnalysis(readData());}if(view==='foodlife')view='meal';if(view==='week')window.__jangBowelPeriod=window.__jangBowelPeriod||7;if(view==='adminSupport'&&!window.__jangilgiAdminSession?.())return;const target=document.querySelector(`#${view}View`);if(!target)return;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active-view',x===target));document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.view===view));document.querySelector('#pageTitle').textContent={support:'소통 센터',adminSupport:'관리자 운영 센터',dashboard:'홈',reference:'참고 정보',record:'배변 기록',foodlife:'식사 기록',meal:'식사 기록 작성',mealDay:'식사 기록 조회',lifestyle:'생활 기록',analysis:'개인별 분석',change:'변화 분석',lab:'생활 습관 실험실',labLog:'실험 로그',bowelHistory:'오늘 배변 기록',foodHistory:'식사 기록 통계',week:'배변 통계',report:'월간 리포트',settings:'설정'}[view]||'장일기';document.querySelector('.sidebar')?.classList.remove('open');closeAccountMenu();window.__jangilgiScreen?.(view,0);if(view==='support')window.__jangilgiLoadOwnSupport?.();}
 async function saveAge(age){if(age&&!ageGuides[age])return;const data=readData();data.profile.ageGroup=age||null;data.profile.displayName=String(document.querySelector('#settingsDisplayName')?.value||'').trim().slice(0,30);if(!data.profile.displayName){showToast('이름 또는 닉네임을 입력해 주세요.');return;}data.profile.onboardingComplete=!!data.profile.ageGroup;const sex=document.querySelector('#settingsGender');if(sex)data.profile.gender=sex.value;if(await writeData(data)){adoptCloudData(data,cloudUserEmail);showToast('프로필을 업데이트했어요.');}}
 const THEMES=['leaf','cream','ocean','lavender','rose','graphite'], BACKGROUNDS=['plain','soft','dots'];
 function applyAppearance(profile){
@@ -2881,57 +2884,95 @@ function diaryChanges(data,days){
    const hit=x=>x.reduce((n,r)=>n+r.y,0),x=hit(a),y=hit(b),p=x/a.length,q=y/b.length,diff=q-p;
    const weeks=[b.filter(r=>r.d<shift(from,7)),b.filter(r=>r.d>=shift(from,7))];
    const sustained=weeks.every(w=>w.length>=3&&(hit(w)/w.length-p)*Math.sign(diff)>=.1);
-   all.push({id,back,base,from,last,a,b,x,y,p,q,diff,sustained,signal:Math.abs(diff)>=.2&&(diff>0?y:x)>=3});
+   all.push({id,back,base,from,last,a,b,rows,x,y,p,q,diff,sustained,signal:Math.abs(diff)>=.2&&(diff>0?y:x)>=3});
   }
  }
  const rank=(a,b)=>Math.abs(b.diff)-Math.abs(a.diff)||a.back-b.back;
  const now=all.filter(c=>!c.back).sort((a,b)=>Number(b.signal)-Number(a.signal)||rank(a,b)),past=all.filter(c=>c.back>0&&c.signal).sort(rank)[0];
  const meals=timedMeals(data),coverage=mealCoverageIntervals(data);
- function explain(c){
+ function evidence(c){
   if(!c?.signal)return [];
   const factors=[];
   function check(id,label,value){
    const read=rs=>rs.map(r=>({...r,v:value(r.d)})).filter(r=>r.v!=null);
    const a=read(c.a),b=read(c.b),rate=rs=>rs.reduce((n,r)=>n+r.v,0)/rs.length;
-   if(a.length<Math.max(6,c.a.length*.7)||b.length<Math.max(5,c.b.length*.7))return;
-   const delta=rate(b)-rate(a);
-   if(delta*Math.sign(c.diff)<.15)return;
-   const group=v=>a.filter(r=>r.v===v),u=group(1),w=group(0);
-   const prior=Math.min(u.length,w.length)>=3?u.reduce((n,r)=>n+r.y,0)/u.length-w.reduce((n,r)=>n+r.y,0)/w.length:null;
-   factors.push({id,label,delta,prior,text:label+' '+Math.round(rate(a)*a.length)+'/'+a.length+'일 → '+Math.round(rate(b)*b.length)+'/'+b.length+'일'});
+   const adequate=a.length>=Math.max(6,c.a.length*.7)&&b.length>=Math.max(5,c.b.length*.7);
+   const delta=a.length&&b.length?rate(b)-rate(a):null;
+   const group=v=>a.filter(r=>r.v===v),u=group(1),w=group(0),sum=rs=>rs.reduce((n,r)=>n+r.y,0);
+   const prior=Math.min(u.length,w.length)>=3?sum(u)/u.length-sum(w)/w.length:null;
+   const after=read(c.rows.filter(r=>r.d>c.last)),count=rs=>rs.reduce((n,r)=>n+r.v,0);
+   factors.push({id,key:label,label,delta,prior,adequate,candidate:adequate&&delta*Math.sign(c.diff)>=.15,
+    values:Object.fromEntries(a.concat(b,after).map(r=>[r.d,r.v])),a:{n:a.length,x:count(a)},b:{n:b.length,x:count(b)},after:{n:after.length,x:count(after)},
+    historical:{yes:{n:u.length,x:sum(u)},no:{n:w.length,x:sum(w)}},
+    text:label+' '+count(a)+'/'+a.length+'일 → '+count(b)+'/'+b.length+'일'});
+
   }
   for(const [k,l,v] of [['water','전날 수분 적음',0],['sleep','전날 수면 부족',0],['stress','전날 스트레스 높음',2]])
    check(k,l,d=>{const z=daily.get(shift(d,-1))?.[k];return z==null?null:+(z===v)});
   check('stress','당일 스트레스 높음(선후 불명)',d=>{const z=daily.get(d)?.stress;return z==null?null:+(z===2)});
   const foods=new Map(),tags=new Set();
-  for(const {d} of c.a.concat(c.b)){
+  for(const {d} of c.rows.filter(r=>r.d>=c.base)){
    const t=Math.min(...map.get(d).map(e=>Date.parse(e.at))),lo=t-86400000;
    if(!covered(coverage,lo,t))continue;
    const set=new Set(meals.filter(m=>Date.parse(m.at)>lo&&Date.parse(m.at)<t).flatMap(m=>jangFeatureSet(m.foods,m.digestiveOverrides)));
    foods.set(d,set);set.forEach(x=>tags.add(x));
   }
   for(const tag of tags)check('meals','첫 배변 전 24시간 · '+tag,d=>foods.has(d)?+foods.get(d).has(tag):null);
-  return factors.sort((a,b)=>Number(b.prior>=.1)-Number(a.prior>=.1)||Math.abs(b.delta)-Math.abs(a.delta));
+  return factors.sort((a,b)=>Number(b.candidate)-Number(a.candidate)||Number(b.prior!=null&&b.prior>=.1)-Number(a.prior!=null&&a.prior>=.1)||Number(!b.label.includes("선후 불명"))-Number(!a.label.includes("선후 불명"))||Math.abs(b.delta||0)-Math.abs(a.delta||0));
  }
- return {now,past,explain};
+ return {now,past,evidence,explain:c=>evidence(c).filter(f=>f.candidate)};
 }
-function changePanel(data,days){
- const {now,past,explain}=diaryChanges(data,days);
- function card(c){
-  const fs=explain(c);
-  const bar=(l,n,d,v)=>`<div class="dc-row"><span>${l}</span><span style="background:var(--line);border-radius:8px"><i style="display:block;height:8px;border-radius:8px;background:var(--green);width:${changePct(v)}"></i></span><b>${n}/${d}일 · ${changePct(v)}</b></div>`;
-  return `<div class="dc"><strong>${c.back?'단기 변화 구간':'최근 14일'} · ${c.from} ~ ${c.last}</strong>
-  <h3>${changeNames[c.id]} ${changeDelta(c.diff)}</h3>
-  ${bar(c.base.slice(5)+' ~ '+jgShiftHabitDay(c.from,-1).slice(5),c.x,c.a.length,c.p)}
-  ${bar(c.from.slice(5)+' ~ '+c.last.slice(5),c.y,c.b.length,c.q)}
-  <p>${c.back?'해당 7일 구간에서 관찰된 변화예요. 현재도 이어지는지는 최근 기록과 비교해 보세요.':c.sustained?'두 주 모두 이전보다 '+(c.diff>0?'높았어요.':'낮았어요.'):'두 주 내내 이어진 변화인지는 불확실해요.'}</p>
-  <b>같은 방향으로 달라진 생활과 식사</b>
-  ${fs.slice(0,3).map(f=>'<p>'+jg191Esc(f.text)+' · '+(f.prior==null?'이전 비교 자료 부족':f.prior>=.1?'이전에도 해당 조건에서 더 잦았어요':'이전 기록에서 같은 경향이 뚜렷하지 않아요')+'</p>').join('')||'<p>비교할 기록이 부족하거나 함께 달라진 요인이 뚜렷하지 않아요.</p>'}
-  <small>여러 요인이 겹치거나 우연히 나타날 수 있어요. 원인은 아직 알 수 없어요.</small></div>`;
- }
- return (now[0]?.signal?card(now[0]):'<div class="dc">'+(now.length?'최근 비교 가능한 항목에서 큰 변화가 관찰되지 않았어요.':'최근 14일 중 6일, 그 이전 최대 28일 중 8일 이상 비교 가능한 기록이 필요해요.')+'</div>')+
- (past?card(past):'')+
- '<details class="dc"><summary>비교 기준과 최근 항목별 변화</summary>기록이 있는 날 중 해당 증상이 한 번 이상 나타난 날을 세요. 미기록일은 제외해요. 최근 14일과 과거의 7일 구간(기록 5일 이상)을 하루씩 옮겨 살펴보고 이전 최대 28일과 20%p 이상 차이가 나며 높은 쪽에 3일 이상 나타난 항목을 표시해요. 지난 변화는 어제까지의 7일 구간 중 가장 큰 차이예요. 여러 구간 중 가장 큰 차이는 우연히 커질 수 있어요. 생활·식사는 양쪽 기록이 70% 이상이고 같은 방향으로 15%p 이상 달라진 항목을 탐색해요. 모두 탐색용 기준이에요.'+Object.keys(changeNames).map(k=>'<p>'+changeNames[k]+' · '+(now.find(c=>c.id===k)?changeDelta(now.find(c=>c.id===k).diff):'기록 부족')+'</p>').join('')+'</details>';
+const dcFmt=g=>g.n?g.x+'/'+g.n+'일 · '+changePct(g.x/g.n):'기록 부족';
+let dcFocus=null;
+function renderChangeAnalysis(data){
+ const root=document.getElementById('changeContent');if(!root||!data)return;
+ const report=diaryChanges(data,selectedAnalysisDays(data));
+ const recent=report.now.filter(c=>c.signal),past=report.past;
+ const options=[...recent,...(past?[past]:[])].sort((a,b)=>Math.abs(b.diff)-Math.abs(a.diff)||a.back-b.back);
+ const end=jgPersona?.reference||dateKey(new Date(jgDiaryNow()).toISOString());
+ root.innerHTML='<header class="dc-heading"><h1>변화 분석</h1><p>평소와 달라진 배변 상태를 찾고, 그 시기에 함께 변한 요인을 추적해요.</p><small>기준일 '+end+' · 최근 '+selectedAnalysisDays(data)+'일 기록</small></header>';
+ if(!options.length){root.innerHTML+='<article class="dc"><h3>뚜렷한 변화가 아직 발견되지 않았어요.</h3><p>최근 14일 중 6일, 이전 비교 구간 중 8일 이상의 기록이 필요해요. 작은 변화나 기록이 부족한 변화는 표시되지 않을 수 있어요.</p></article>';return;}
+ root.innerHTML+='<div class="dc-select-row" id="dcChoices"></div><div id="dcDetail"></div>';
+ const choices=root.querySelector('#dcChoices');
+ const choose=index=>{
+  const c=options[index],fs=report.evidence(c),candidates=fs.filter(f=>f.candidate),top=candidates[0],detail=root.querySelector('#dcDetail');
+  choices.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+  const after=c.rows.filter(r=>r.d>c.last),post={n:after.length,x:after.reduce((n,r)=>n+r.y,0)};
+  detail.innerHTML=`<article class="dc dc-hero"><small>${index===0?'가장 큰 변화 · ':''}${c.back?'과거 단기 변화':'최근 14일 변화'} · ${c.from} ~ ${c.last}</small><h2>${changeNames[c.id]} ${c.diff>0?'증가':'감소'}</h2>
+  <div class="dc-big"><div><small>이전</small><strong>${changePct(c.p)}</strong><span>${c.x}/${c.a.length}일</span></div><span class="dc-arrow">→</span><div><small>변화 구간</small><strong>${changePct(c.q)}</strong><span>${c.y}/${c.b.length}일</span></div><b>${changeDelta(c.diff)}</b></div>
+  <p>${c.back?'이 기간의 변화예요. 이후 기록으로 지속 여부를 확인하세요.':c.sustained?'두 주 모두 이전 기간과 같은 방향으로 달라졌어요.':'두 주 내내 이어진 변화인지는 불확실해요.'}</p></article>
+  <article class="dc dc-cause"><small>우선 추적할 원인 후보</small><h3>${top?jg191Esc(top.label)+(top.delta>0?' 증가':' 감소'):'뚜렷한 후보 없음'}</h3>
+  <p>${top?jg191Esc(top.text)+' · '+changeDelta(top.delta):'함께 변한 요인이 없거나 기록이 충분하지 않아요.'}</p>
+  <p>${top?(top.prior!=null&&top.prior>=.1?'이전 기록에서도 같은 방향의 경향이 관찰됐어요.':'이전 기록에서 같은 경향이 확인되지 않았거나 비교 자료가 부족해요.')+' '+(top.label.includes('선후 불명')?'당일 기록이라 변화보다 앞섰는지는 알 수 없어요.':'배변보다 앞선 기록을 사용했어요.'):''} 원인으로 확정할 수는 없어요.</p>
+  ${candidates.length>1?'<p>함께 달라진 다른 후보: '+candidates.slice(1,4).map(f=>jg191Esc(f.label)).join(' · ')+'</p>':''}</article>
+  <article class="dc"><div class="dc-chart-head"><h3>변화 요인 추적</h3><label for="dcFactor">비교할 생활·식사 요인</label><select id="dcFactor"></select></div>
+  <div class="dc-legend"><span style="color:#285b47">● ${changeNames[c.id]}</span><span style="color:#b76b29">● <span id="dcLegendFactor"></span></span><span>▧ 변화 구간</span></div>
+  <canvas id="dcChart" role="img" aria-label="배변 형태와 선택 요인의 7일 이동 비율 비교"></canvas><p class="dc-note">각 날짜까지 최근 7일 중 기록된 날의 비율입니다(최소 2일). 미기록은 제외하며 전날·배변 전 식사 요인은 대응하는 배변 날짜에 표시합니다.</p><div id="dcEvidence"></div></article>
+  <article class="dc"><h3>다른 요인도 함께 확인</h3><div class="dc-table"><table><thead><tr><th>요인</th><th>이전</th><th>변화 구간</th><th>차이</th></tr></thead><tbody>${fs.map((f,i)=>`<tr><td><button data-dcf="${i}">${jg191Esc(f.label)}${f.candidate?' · 후보':''}</button></td><td>${dcFmt(f.a)}</td><td>${dcFmt(f.b)}</td><td>${f.adequate?changeDelta(f.delta):'자료 부족'}</td></tr>`).join('')}</tbody></table></div></article>
+  <article class="dc"><h3>변화 이후</h3><p>${after.length?'이후 '+dcFmt(post)+' (배변 기록일 기준). 자연 변동이나 다른 조건 변화도 함께 고려해야 해요.':'변화 구간 이후 기록이 아직 없어요.'}</p><button id="dcLab" class="dc-primary">생활 습관 실험실 보기 →</button></article>
+  <details class="dc"><summary>분석 기준과 한계</summary><p>해당 형태·증상이 하루에 한 번 이상 나온 기록일 비율을 비교합니다. 최근 14일(최소 6일 기록), 과거 7일(최소 5일 기록)과 직전 최대 28일(최소 8일 기록)을 비교합니다. 20%p 이상 차이와 높은 쪽 3일 이상을 변화 기준으로 사용합니다. 후보는 두 기간에 요인 기록이 각각 70% 이상(최소 6일·5일)이고 같은 방향으로 15%p 이상 달라졌을 때 표시합니다. 이전에도 같은 경향인지 비교하되, 표본이 각 3일 미만이면 판단을 보류합니다. 여러 기간과 요인을 탐색하므로 우연, 동시 변화, 누락 기록의 영향이 있습니다. 의학적 진단이나 인과 판정이 아닙니다.</p></details>`;
+  const select=detail.querySelector('#dcFactor'),canvas=detail.querySelector('#dcChart');
+  fs.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f.label+(f.candidate?' · 후보':'');select.appendChild(o);});
+  const draw=()=>{
+   if(!canvas.isConnected)return;
+   const f=fs[Number(select.value)],h=232,w=Math.max(270,canvas.clientWidth||600),dpr=Math.min(devicePixelRatio||1,2);
+   canvas.width=w*dpr;canvas.height=h*dpr;const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+   const days=[];for(let d=c.base;d<=end&&days.length<185;d=jgShiftHabitDay(d,1))days.push(d);
+   const outcomes=Object.fromEntries(c.rows.filter(r=>r.d>=c.base).map(r=>[r.d,r.y])),left=38,right=w-12,upper=20,bottom=h-30,step=(right-left)/Math.max(1,days.length-1),x=i=>left+i*step,y=v=>bottom-v*(bottom-upper);
+   ctx.fillStyle='#f8f1df';const i0=days.indexOf(c.from),i1=days.indexOf(c.last);if(i0>=0&&i1>=0)ctx.fillRect(Math.max(left,x(i0)-step/2),upper,Math.min(right,x(i1)+step/2)-Math.max(left,x(i0)-step/2),bottom-upper);
+   ctx.font='11px sans-serif';ctx.textAlign='right';
+   for(let v=0;v<=1;v+=.25){ctx.strokeStyle='#dfe7df';ctx.beginPath();ctx.moveTo(left,y(v));ctx.lineTo(right,y(v));ctx.stroke();ctx.fillStyle='#64776b';ctx.fillText(Math.round(v*100)+'%',left-5,y(v)+4);}
+   const series=(map,color)=>{ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2;let prev=null;days.forEach((d,i)=>{const vals=Array.from({length:7},(_,j)=>map[jgShiftHabitDay(d,-j)]).filter(v=>v!=null);if(vals.length<2){prev=null;return;}const p=[x(i),y(vals.reduce((a,b)=>a+b,0)/vals.length)];if(prev){ctx.beginPath();ctx.moveTo(...prev);ctx.lineTo(...p);ctx.stroke();}ctx.beginPath();ctx.arc(...p,2,0,Math.PI*2);ctx.fill();prev=p;});};
+   series(outcomes,'#285b47');if(f)series(f.values,'#b76b29');
+   ctx.fillStyle='#64776b';ctx.textAlign='center';const skip=Math.max(1,Math.ceil(days.length/Math.max(3,Math.floor(w/74))));days.forEach((d,i)=>{if(i%skip===0||i===days.length-1&&i%skip>skip/2)ctx.fillText(d.slice(5).replace('-','/'),Math.min(right-11,Math.max(left+10,x(i))),h-10);});
+   detail.querySelector('#dcLegendFactor').textContent=f?.label||'요인 기록 없음';
+   detail.querySelector('#dcEvidence').innerHTML=f?`<div class="dc-evidence-grid"><div><small>변화 전 → 변화 중</small><b>${dcFmt(f.a)} → ${dcFmt(f.b)}</b><span>${f.adequate?changeDelta(f.delta):'비교 자료 부족'}</span></div><div><small>이전 해당 조건 / 그 외의 배변 변화</small><b>${dcFmt(f.historical.yes)} / ${dcFmt(f.historical.no)}</b><span>${f.prior==null?'표본 부족':changeDelta(f.prior)}</span></div><div><small>변화 이후의 요인 기록</small><b>${dcFmt(f.after)}</b><span>${f.after.n?'이후 기록과 비교':'아직 비교 불가'}</span></div></div>`:'<p>선택할 요인 기록이 없어요.</p>';
+  };
+  select.addEventListener('change',draw);detail.querySelectorAll('[data-dcf]').forEach(b=>b.addEventListener('click',()=>{select.value=b.dataset.dcf;draw();canvas.scrollIntoView({block:'nearest',behavior:'smooth'});}));
+  detail.querySelector('#dcLab').onclick=()=>navigate('lab');
+  requestAnimationFrame(draw);if(window.dcResize)window.dcResize.disconnect();window.dcResize=new ResizeObserver(draw);window.dcResize.observe(canvas);
+ };
+ options.forEach((c,i)=>{const b=document.createElement('button');b.textContent=(c.back?'단기 ':'최근 ')+changeNames[c.id]+' '+changeDelta(c.diff);b.onclick=()=>choose(i);choices.appendChild(b);});const chosen=options.findIndex(c=>c.id+'|'+c.from===dcFocus);dcFocus=null;choose(chosen<0?0:chosen);
 }
 
 let dcLink=false;
@@ -3073,7 +3114,7 @@ function jg191RenderUnified(payload){
  const bars=Boolean(o.na>0&&o.nb>0);
  root.innerHTML=`
  <header class="jg1813-intro"><div><span class="jg1813-overline">MY RECORDS · PERSONAL INSIGHTS</span><h2>내 기록 분석</h2><p>평소와 달라진 점부터 살펴보세요.</p></div><span class="jg1813-range">최근 ${payload.days}일 기준</span></header>
- ${changePanel(payload.data,payload.days)}<section class="jg1813-overview"><div class="jg1813-block-head"><h3>한눈에 보기</h3><small>검증 여부와 관계없이 기록에서 계산된 내용을 확인해요</small></div>
+ <section class="jg1813-overview"><div class="jg1813-block-head"><h3>한눈에 보기</h3><small>검증 여부와 관계없이 기록에서 계산된 내용을 확인해요</small></div>
  <div class="jg1813-glance">${glance.map(x=>`<button type="button" data-jg191-tab="${x.nav.key}" class="jg1813-glance-item ${x.nav.key===tab.key?'active':''}" aria-pressed="${x.nav.key===tab.key}"><span class="jg1813-glance-art">${jg189Art(x.nav.art)}</span><span class="jg1813-glance-copy"><strong>${jg191Esc(x.nav.name)}</strong><small>${jg191Esc(x.model.obs.lead)}</small></span></button>`).join('')}</div></section>
  <section class="jg1813-main"><div class="jg1813-block-head"><h3>자세히 보기</h3><small>어떤 항목이든 같은 구조로 표시돼요</small></div>
  <div class="jg1813-tabs" role="tablist" aria-label="분석 항목 선택">${JG191_NAV.map(x=>`<button type="button" role="tab" id="jg191-tab-${x.key}" data-jg191-tab="${x.key}" aria-selected="${x.key===tab.key}" aria-controls="jg191-panel" class="${x.key===tab.key?'active':''}">${jg191Esc(x.name)}</button>`).join('')}</div>
@@ -3702,7 +3743,7 @@ $('supportView').addEventListener('click',e=>{if(e.target.closest('[data-view="d
 </script>
 <script id="jangilgi-v110-addon">
 /* 장일기 v1.1.0: additive UI and profile options only. No changes to vault, Firebase, or record schema. */
-const JANGILGI_VERSION='1.10.7';
+const JANGILGI_VERSION='1.11.0';
 const JANGILGI_RELEASE_STEPS=[];
 
 /* old release steps (preserved in changelog below) */
@@ -3712,6 +3753,7 @@ const JG184_OLDER_RELEASE_STEPS=[
   ['v1.8.2 → v1.8.3 · JSON 형식 점검','기존 기록과 조리 특성·시각은 보존하며, 중복 식별자와 생활습관 값 등을 추가로 검사해요.']
 ];
 const JANGILGI_CHANGELOG=[
+ {version:'1.11.0',date:'2026-12-19',title:'변화 분석과 요인 추적',details:['건강 인사이트와 분리된 변화 분석 메뉴','가장 크게 달라진 배변 형태를 우선 표시하고 생활·식사 요인과 변화 구간을 시계열 그래프로 추적','원인 후보별 이전·변화 중·이후 비교와 기록 부족 안내','생활 습관 실험실을 변화 분석과 연결']},
   {version:'1.10.6',date:'2026-11-03',title:'실험실 진행 흐름·실험 로그·기간 설정·업데이트 비교·홈 UI 수정',details:['개인 분석의 추천에서 확인할 변화와 추천 근거를 구분하고, 실험을 선택하지 않았을 때는 추천 목록만 표시','실험 진행 중에는 선택한 실험과 실천 체크를 맨 위에 표시하며 종료 후 추천 목록으로 복귀','별도 실험 로그 화면과 사이드바 메뉴를 신설해 완료·중단한 실험의 원래 추천 근거와 전후 기록을 확인','설정에서 실험 길이 7·14·21·28일을 선택하고 시작 당시 기간을 저장해 기존 7일 실험과 호환','홈 문의 카드의 아이콘과 제목이 같은 그리드 위치에 겹치던 규칙을 수정','업데이트 확인의 고정된 오래된 안내를 제거하고 GitHub main 배포 기준 이후 변경 내역을 누적 표시']},
   {version:'1.10.5',date:'2026-11-02',title:'실험실 화면 단순화·직관형 카드 UI 개편',details:['생활 실험실 첫 화면을 추천·진행·결과 중심의 간단한 카드 구조로 재구성','추천 카드의 긴 설명을 줄이고 자세한 근거는 접어서 보는 방식으로 변경','진행 중·완료한 실험 화면의 문구를 줄이고 핵심 상태와 결과만 더 직관적으로 표시','홈의 문의 카드 아이콘·제목·본문 간격을 다시 맞춰 작은 화면에서도 깨지지 않게 조정']},
   {version:'1.10.4',date:'2026-11-02',title:'실험실 연결 배너 복원·홈 레이아웃·캘린더 화면 개선',details:['개인 분석의 마지막에 실험실 이동 배너를 흐름에 맞춰 복원, 분석 내용과 겹침 제거','홈 일러스트 겹침 및 여러 화면 크기에서 카드 영역 넘침 개선','달력 화면의 외부 스크롤 제거, 날짜 선택 시 식사·배변·생활 전체 기록을 전용 상세 창에서 표시','실험 추천·암호화 데이터·기록 계산·저장 방식은 변경하지 않음']},
@@ -5610,6 +5652,7 @@ side.innerHTML=`<div class="jg181-brand"><div class="jg181-brand-logo" aria-hidd
 <div class="jg181-subnav" data-image-panel="read" hidden><button data-image-route="mealDay">식사 기록 조회</button><button data-image-route="bowelHistory">배변 기록 조회</button><button data-image-route="lifestyleRead">생활 기록 조회</button><button data-image-route="foodHistory">식사 통계 (7일·30일)</button><button data-image-route="bowelStats">배변 통계 (7일·30일)</button><button data-image-route="lifeStats">생활 통계 (7일·30일)</button></div>
 <button type="button" class="jg181-navitem" data-image-route="report">${icon('report')}리포트</button>
 <button type="button" class="jg181-navitem" data-image-route="week">${icon('calendar')}캘린더</button>
+<button type="button" class="jg181-navitem" data-image-route="change">${icon('report')}변화 분석</button>
 <button type="button" class="jg181-navitem" data-image-route="analysis">${icon('insight')}건강 인사이트</button>
 <button type="button" class="jg181-navitem" data-image-account="true">${icon('user')}내 정보</button>
 <button type="button" class="jg181-navitem" data-image-route="settings">${icon('settings')}설정</button>
@@ -6659,7 +6702,7 @@ const shift=(key,days)=>{const dt=new Date(key+'T12:00:00');dt.setDate(dt.getDat
 const unique=(xs)=>[...new Set(xs)];
 const labDays=lab=>[7,14,21,28].includes(Number(lab?.durationDays))?Number(lab.durationDays):7;
 const labSelectedDays=d=>[7,14,21,28].includes(Number(d?.profile?.labDurationDays))?Number(d.profile.labDurationDays):7;
-const labSourceLabel=t=>({water:'수분 분석',sleep:'수면 분석',stress:'스트레스 분석',meal:'식사 분석',recent:'배변 변화 분석'})[t]||'개인별 분석';
+const labSourceLabel=t=>({water:'수분 분석',sleep:'수면 분석',stress:'스트레스 분석',meal:'식사 분석',recent:'배변 변화 분석',change:'변화 분석'})[t]||'개인별 분석';
 const validLab=(lab)=>lab&&typeof lab.id==='string'&&TEMPLATES[lab.templateId]&&/^\d{4}-\d{2}-\d{2}$/.test(lab.startDate)&&['active','completed','stopped'].includes(lab.status);
 function labs(d){return (Array.isArray(d?.profile?.labExperiments)?d.profile.labExperiments:[]).filter(validLab).slice(0,100);}
 function activeLab(d){return labs(d).find(x=>x.status==='active');}
@@ -6709,7 +6752,7 @@ function recommendations(data){
  for(const c of current){
   for(const f of report.explain(c)){
    if(recs.some(x=>x.id===f.id))continue;
-   recs.push({id:f.id,kind:f.prior>=.1?'observed':'preliminary',analysisTab:'recent',targetOutcome:c.id,
+   recs.push({id:f.id,kind:f.prior>=.1?'observed':'preliminary',analysisTab:'change',targetOutcome:c.id,recentMetric:c.id+'|'+c.from,
    why:(c.back?'단기 변화 재관찰 · 현재 지속 여부 미확인 · ':'')+c.from+' ~ '+c.last+' · '+changeNames[c.id]+' 기록일 비율이 '+changePct(c.p)+'에서 '+changePct(c.q)+'로 늘었어요. '+f.text+'.',
    evidence:'함께 늘어난 요인을 하나씩 점검해요. 다른 변화가 겹칠 수 있어 원인이나 효과를 확정할 수 없어요.'});
   }
@@ -6818,6 +6861,7 @@ $('labView').addEventListener('click',async ev=>{
  const analysisLink=ev.target.closest('[data-jg110-open-analysis]');
  if(analysisLink){
    const tab=analysisLink.dataset.jg110OpenAnalysis||'water';
+   if(tab==='change'){dcFocus=analysisLink.dataset.jg110Recent||null;navigate('change');return;}
    if(['water','sleep','stress','meal','recent'].includes(tab))jg191State.tab=tab;
    if(['water','sleep','stress'].includes(tab)&&analysisLink.dataset.jg110Window){
      jg191State.window[tab]=analysisLink.dataset.jg110Window;
@@ -7044,7 +7088,7 @@ if(jgPersona){
    loading.querySelector('h1').textContent = '페르소나 기록 불러오는 중';
    const status = document.getElementById('authLoadingText');
    status.textContent = jgPersona.name + '의 가상 기록을 열고 있어요.';
-   const readRoutes = new Set(['dashboard','bowelHistory','bowelStats','mealDay','foodHistory','lifestyle','lifestyleRead','lifeStats','analysis','week','calendar','report','reference','lab','labLog']);
+   const readRoutes = new Set(['dashboard','bowelHistory','bowelStats','mealDay','foodHistory','lifestyle','lifestyleRead','lifeStats','analysis','change','week','calendar','report','reference','lab','labLog']);
    const originalNavigate = navigate;
    navigate = function(view){
      const resolved = view === 'record' ? 'bowelHistory' : (view === 'meal' || view === 'foodlife' ? 'mealDay' : view);
