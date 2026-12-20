@@ -1290,11 +1290,11 @@ html[data-persona] :is(.account-menu-holder,[data-image-account],[data-image-exp
 </section>
 <section class="view" id="changeView" aria-label="변화 분석"><div id="changeContent"></div></section>
 <section class="view" id="labView" aria-label="생활 습관 실험실">
- <header class="jg110-top"><div><div class="eyebrow">HABIT LAB · v1.11.2</div><h1>생활 습관 <em>실험실</em></h1><p>분석에서 발견한 변화에 맞춰 작은 실험을 해보세요.</p></div><button type="button" class="jg110-outline" data-view="analysis">← 개인 분석 보기</button></header>
+ <header class="jg110-top"><div><div class="eyebrow">생활 실험 · v1.12.0</div><h1>생활 습관 <em>실험실</em></h1><p>분석에서 발견한 변화에 맞춰 작은 실험을 해보세요.</p></div><button type="button" class="jg110-outline" data-view="analysis">← 개인 분석 보기</button></header>
  <div class="jg110-main">
   <section id="jg110-lab-stopped-result" class="jg110-section" hidden aria-live="polite"></section>
   <section id="jg110-lab-active" class="jg110-section" hidden><div class="jg110-section-title"><div><span class="section-kicker">IN PROGRESS</span><h2>내가 선택한 실험</h2></div><small>해본 날만 체크</small></div><div id="jg110-active-content" aria-live="polite"></div></section>
-  <section id="jg110-lab-recommendations" class="jg110-section"><div class="jg110-section-title"><div><span class="section-kicker">FROM MY ANALYSIS</span><h2>추천 실험</h2></div><small>분석에 기반한 선택지</small></div><div id="jg110-recommendation-list" aria-live="polite"></div></section>
+  <section id="jg110-lab-recommendations" class="jg110-section"><div class="jg110-section-title"><div><h2>추천 실험</h2></div></div><div id="jg110-recommendation-list" aria-live="polite"></div></section>
   <p class="jg1106-lab-note">기록에 나타난 연관성은 원인을 뜻하지 않아요. 완료한 결과는 사이드바 <button type="button" data-view="labLog">실험 로그</button>에서 볼 수 있어요.</p>
  </div>
 </section>
@@ -1308,7 +1308,7 @@ html[data-persona] :is(.account-menu-holder,[data-image-account],[data-image-exp
  <article class="settings-card card-surface"><span class="section-kicker">COLOR THEME</span><h2>테마 색상</h2><p class="appearance-description">앱의 기본 색과 카드 포인트 색상을 변경해요.</p><div class="appearance-choices" id="themeChoices"><button type="button" data-theme-option="leaf" aria-pressed="true"><i class="theme-swatch theme-leaf" aria-hidden="true"></i><span>새싹 초록</span></button><button type="button" data-theme-option="cream" aria-pressed="false"><i class="theme-swatch theme-cream" aria-hidden="true"></i><span>따뜻한 크림</span></button><button type="button" data-theme-option="ocean" aria-pressed="false"><i class="theme-swatch theme-ocean" aria-hidden="true"></i><span>맑은 블루</span></button><button type="button" data-theme-option="lavender" aria-pressed="false"><i class="theme-swatch theme-lavender" aria-hidden="true"></i><span>라벤더</span></button><button type="button" data-theme-option="rose" aria-pressed="false"><i class="theme-swatch theme-rose" aria-hidden="true"></i><span>로즈</span></button><button type="button" data-theme-option="graphite" aria-pressed="false"><i class="theme-swatch theme-graphite" aria-hidden="true"></i><span>그라파이트</span></button></div></article>
  <article class="settings-card card-surface"><span class="section-kicker">BACKGROUND</span><h2>배경 스타일</h2><p class="appearance-description">내용은 그대로 두고 바탕 화면만 바꿔요.</p><div class="appearance-choices" id="backgroundChoices"><button type="button" data-background-option="plain" aria-pressed="true"><i class="bg-swatch bg-plain" aria-hidden="true"></i><span>단색</span></button><button type="button" data-background-option="soft" aria-pressed="false"><i class="bg-swatch bg-soft" aria-hidden="true"></i><span>은은한 빛</span></button><button type="button" data-background-option="dots" aria-pressed="false"><i class="bg-swatch bg-dots" aria-hidden="true"></i><span>점무늬</span></button></div></article>
 <article class="settings-card card-surface" id="foodlifeSettingsCard"><span class="section-kicker">FOOD &amp; LIFESTYLE</span><h2>음식·생활 화면 설정</h2><p class="appearance-description">음식·생활 화면에서 처음 열릴 항목을 선택해요. 식사 기록은 하나로 통합되었고, 이전 자료는 그 안에 보존돼요.</p><div class="appearance-choices foodlife-preference-choices" role="group" aria-label="음식 생활 기본 화면"><button type="button" data-foodlife-default="food" aria-pressed="true">음식 기록 먼저</button><button type="button" data-foodlife-default="life" aria-pressed="false">생활 기록 먼저</button><button type="button" data-foodlife-default="analysis" aria-pressed="false">개인 분석 먼저</button></div><p class="appearance-description">기록 항목은 왼쪽 메뉴의 '음식·생활'에서 관리할 수 있어요.</p></article>
- <article class="settings-card card-surface" id="labDurationSettingsCard"><span class="section-kicker">HABIT LAB</span><h2>실험 기간 설정</h2><p class="appearance-description">새로 시작하는 실험의 길이를 정해요. 이미 진행 중인 실험의 기간은 변경되지 않아요.</p><div class="appearance-choices jg1106-duration-choices" id="labDurationChoices" role="group" aria-label="생활 습관 실험 기간"><button type="button" data-lab-duration="7" aria-pressed="true">7일</button><button type="button" data-lab-duration="14" aria-pressed="false">14일</button><button type="button" data-lab-duration="21" aria-pressed="false">21일</button><button type="button" data-lab-duration="28" aria-pressed="false">28일</button></div><p class="appearance-description">실험 중 체크한 날 수는 점수가 아니며, 실천하지 않았다는 의미도 아니에요.</p></article>
+ <article class="settings-card card-surface" id="labDurationSettingsCard"><span class="section-kicker">HABIT LAB</span><h2>실험 기간 설정</h2><p class="appearance-description">직접 기록하는 관찰의 길이를 정해요. AI 맞춤 실험은 제안된 기간을 사용해요.</p><div class="appearance-choices jg1106-duration-choices" id="labDurationChoices" role="group" aria-label="생활 습관 실험 기간"><button type="button" data-lab-duration="7" aria-pressed="true">7일</button><button type="button" data-lab-duration="14" aria-pressed="false">14일</button><button type="button" data-lab-duration="21" aria-pressed="false">21일</button><button type="button" data-lab-duration="28" aria-pressed="false">28일</button></div><p class="appearance-description">실험 중 체크한 날 수는 점수가 아니며, 실천하지 않았다는 의미도 아니에요.</p></article>
  <article class="settings-card card-surface" id="homeTrendSettingsCard"><span class="section-kicker">HOME RECORD SUMMARY</span><h2>홈 배변 통계 카드 기간</h2><p class="appearance-description">홈의 배변 통계 카드를 7일 또는 30일 기준으로 표시해요.</p><div class="appearance-choices" id="homeTrendChoices"><button type="button" data-home-days="7" aria-pressed="true">최근 7일</button><button type="button" data-home-days="30" aria-pressed="false">최근 30일</button></div></article>
  <article class="settings-card card-surface" id="homeMealTrendSettingsCard"><span class="section-kicker">HOME MEAL SUMMARY</span><h2>홈 식사 통계 카드 기간</h2><p class="appearance-description">홈의 식사 통계 카드를 7일 또는 30일 기준으로 표시해요. 기존 식사 기록은 변경되지 않아요.</p><div class="appearance-choices" id="homeMealTrendChoices"><button type="button" data-home-meal-days="7" aria-pressed="true">최근 7일</button><button type="button" data-home-meal-days="30" aria-pressed="false">최근 30일</button></div></article>
 <article class="settings-card card-surface" id="analysisSettingsCard"><span class="section-kicker">ANALYSIS WINDOW</span><h2>개인 분석 기간</h2>
@@ -1582,7 +1582,8 @@ function validateJangJsonBackup(payload){
  if(payload.profile.labExperiments!=null){
    if(!Array.isArray(payload.profile.labExperiments)||payload.profile.labExperiments.length>100)throw Error('실험실 기록의 목록 형식이 올바르지 않아요.');
    for(const item of payload.profile.labExperiments){
-    if(!isJsonObject(item)||typeof item.id!=='string'||item.id.length>120||!['water','fiber','routine','meals','sleep','stress'].includes(item.templateId)||!isValidDate(item.startDate)||!['active','completed','stopped'].includes(item.status)||!Array.isArray(item.checkIns)||item.checkIns.length>7||item.checkIns.some(x=>!isValidDate(x)))throw Error('실험실 기록의 항목 형식이 올바르지 않아요.');
+    if(!isJsonObject(item)||typeof item.id!=='string'||item.id.length>120||!['water','fiber','routine','meals','sleep','stress','observe'].includes(item.templateId)||!isValidDate(item.startDate)||!['active','completed','stopped'].includes(item.status)||!Array.isArray(item.checkIns)||item.checkIns.length>28||item.checkIns.some(x=>!isValidDate(x)))throw Error('실험실 기록의 항목 형식이 올바르지 않아요.');
+    if(item.plan!=null&&(!isJsonObject(item.plan)||!['ai','local'].includes(item.plan.origin)||typeof item.plan.title!=='string'||item.plan.title.length>100||typeof item.plan.goal!=='string'||item.plan.goal.length>180||!Array.isArray(item.plan.actions)||item.plan.actions.length<1||item.plan.actions.length>4||item.plan.actions.some(a=>typeof a!=='string'||a.length>200)||![7,14,21,28].includes(item.plan.days)))throw Error('실험 계획의 형식이 올바르지 않아요.');
    }
   }
   if(payload.history.some(x=>!isJsonObject(x)))throw Error('변경 이력 항목의 형식이 올바르지 않아요.');
@@ -2796,13 +2797,17 @@ function renderLifestylePatterns(data,days,pane){
  };
 }
 function analyzeFoodPatterns(data,days,now=jgDiaryNow()){
- const prepared=prepareAnalysisRows(data,days,now),results=[];
+ const prepared=prepareAnalysisRows(data,days,now),results=[],spicyComparisons=[];
  for(const item of prepared.lagRows){
   const rows=item.rows;if(rows.length<16)continue;
   const candidates=[...new Set(rows.flatMap(r=>r.foods))].filter(f=>JANG_DIGEST_SET.has(f));
   for(const food of candidates){
    for(const outcome of ANALYSIS_OUTCOMES){
     const trainSize=Math.max(1,Math.floor(rows.length*.7)),train=rows.slice(0,trainSize),valid=rows.slice(trainSize),tr=analyzeOne(train,food,outcome);
+    if(food==='매운 음식'&&outcome.id==='loose'){
+      const full=analyzeOne(rows,food,outcome),va=analyzeOne(valid,food,outcome);
+      if(full.exposed>=5&&full.other>=5)spicyComparisons.push({food,outcome:outcome.label,lag:item.lag.label,train:tr,valid:va,full,verified:false,confound:companionWarning(rows,food)||lifestyleWarning(data,rows,food),windowRows:rows.length,comparisonOnly:true,score:Math.min(full.exposed,full.other)});
+    }
     if(tr.exposed<5||tr.other<5||tr.diff===null||tr.diff<.2)continue;
     const va=analyzeOne(valid,food,outcome),verified=va.exposed>=3&&va.other>=3&&va.diff!==null&&va.diff>=.1;
     const full=analyzeOne(rows,food,outcome),confound=companionWarning(rows,food)||lifestyleWarning(data,rows,food);
@@ -2813,7 +2818,12 @@ function analyzeFoodPatterns(data,days,now=jgDiaryNow()){
  results.sort((a,b)=>Number(b.verified&&!b.confound)-Number(a.verified&&!a.confound)||b.score-a.score);
  // Avoid presenting several results about the same food as independent discoveries.
  const unique=[];for(const r of results){if(unique.some(x=>x.food===r.food))continue;unique.push(r);if(unique.length>=3)break;}
- return {prepared,results:unique,qualified:unique.filter(r=>r.verified&&!r.confound)};
+ const qualified=results.filter(r=>r.verified&&!r.confound);
+ if(!unique.some(r=>r.food==='매운 음식')){
+   const spicy=results.find(r=>r.food==='매운 음식')||spicyComparisons.sort((a,b)=>b.score-a.score)[0];
+   if(spicy)unique.push(spicy);
+ }
+ return {prepared,results:unique,qualified};
 }
 function renderPersonalAnalysis(data){
  const pane=document.getElementById('foodlifeAnalysisPane');if(!pane)return;
@@ -2943,8 +2953,8 @@ function renderChangeAnalysis(data){
  const c=options.find(c=>c.id+'|'+c.from===dcFocus)||options[0];dcFocus=null;
  const end=jgPersona?.reference||dateKey(new Date(jgDiaryNow()).toISOString()),reco=window.__jgLabRecommendation?.(data,c);
  root.innerHTML='<header class="dc-heading"><h1>변화 분석</h1></header>';
- const lab=()=>`<article class="dc dc-next"><div><small>생활 실험 추천</small><h3>${jg191Esc(reco?.title||'생활 기록 살펴보기')}</h3><p>${jg191Esc(reco?.reason||reco?.action||'기록을 이어가며 배변 상태를 확인해 보세요.')}</p></div><button id="dcLab" class="dc-primary">${reco?.active?'진행 중인 실험 보기':'실험 하러 가기'} →</button></article>`;
- if(!c){root.innerHTML+=`<article class="dc dc-hero"><h2>${report.now.length?'평소와 크게 달라진 점은 없어요.':'아직 변화를 확인할 기록이 부족해요.'}</h2><p>${report.now.length?'기록을 이어가며 몸의 상태를 살펴봐요.':'기록을 조금 더 쌓아보세요.'}</p></article>`+lab();root.querySelector('#dcLab').onclick=()=>navigate('lab');return;}
+ const lab=()=>reco?`<article class="dc dc-next"><div><small>생활 실험 추천</small><h3>${jg191Esc(reco.title)}</h3><p>${jg191Esc(reco.reason||reco.action||'')}</p></div><button id="dcLab" class="dc-primary">${reco.active?'진행 중인 실험 보기':'실험 확인하기'} →</button></article>`:'';
+ if(!c){root.innerHTML+=`<article class="dc dc-hero"><h2>${report.now.length?'평소와 크게 달라진 점은 없어요.':'아직 변화를 확인할 기록이 부족해요.'}</h2><p>${report.now.length?'기록을 이어가며 몸의 상태를 살펴봐요.':'기록을 조금 더 쌓아보세요.'}</p></article>`+lab();if(root.querySelector('#dcLab'))root.querySelector('#dcLab').onclick=()=>navigate('lab');return;}
  const fs=dcRanked(report,c),colors=['#b16a2e','#7356a2','#3779ad'];
  const after=c.rows.filter(r=>r.d>c.last),post={n:after.length,x:after.reduce((n,r)=>n+r.y,0)};
  const nowMessage=post.n<3?'이후 기록이 아직 적어 변화가 이어지는지 알기 어려워요.':Math.abs(post.x/post.n-c.p)<.15?'이후 기록은 이전과 비슷한 모습을 보여요.':post.x===0?('이후 기록에서는 '+dcNames[c.id]+'이 나타나지 않았어요.'):post.x/post.n<c.q-.15?'이후 기록에서는 해당 변화가 줄어드는 모습을 보여요.':'이후 기록에서도 변화가 계속 나타나는지 지켜봐요.';
@@ -2953,7 +2963,7 @@ function renderChangeAnalysis(data){
  <article class="dc dc-graph"><h3>변화 흐름</h3><div class="dc-legend"><span style="color:#285b47">● ${dcNames[c.id]}</span>${fs.map((f,i)=>`<span style="color:${colors[i]}">● ${jg191Esc(dcFactorName(f))}</span>`).join('')}<span>▧ 달라진 시기</span></div><canvas id="dcChart" role="img" aria-label="배변과 관련 후보의 변화 흐름"></canvas><p class="dc-note">최근 7일씩 묶어 기록된 날의 흐름을 비교해요. 빈 기록은 제외해요.</p></article>
  <article class="dc dc-after"><h3>그 이후에는 어땠나요?</h3><p>${nowMessage}</p></article>${lab()}
  <details class="dc dc-details"><summary>분석 근거 보기</summary><p>배변 기록일 기준 이전 ${dcFmt({n:c.a.length,x:c.x})} → 변화 시기 ${dcFmt({n:c.b.length,x:c.y})}.</p>${fs.map(f=>`<p>${jg191Esc(f.label)}: ${dcFmt(f.a)} → ${dcFmt(f.b)}. 이전 기록에서 해당 조건 / 그 외 조건의 증상 비율 ${dcFmt(f.historical.yes)} / ${dcFmt(f.historical.no)}.</p>`).join('')}<p>최근 14일 또는 과거 7일과 직전 최대 28일을 비교했어요. 배변 변화 20%p 이상, 요인 변화 15%p 이상 및 충분한 기록이 있을 때 탐색 후보로 표시합니다. 여러 구간과 항목을 비교하므로 우연이나 다른 요인의 영향이 있을 수 있어요.</p></details>`;
- root.querySelector('#dcLab').onclick=()=>navigate('lab');
+ if(root.querySelector('#dcLab'))root.querySelector('#dcLab').onclick=()=>navigate('lab');
  const canvas=root.querySelector('#dcChart'),draw=()=>{
   if(!canvas.isConnected||!canvas.clientWidth)return;
   const h=180,w=canvas.clientWidth,dpr=Math.min(devicePixelRatio||1,2);canvas.width=w*dpr;canvas.height=h*dpr;
@@ -3062,7 +3072,7 @@ function jg191FoodModel(payload){
    method:'음식의 소화 특성과 실제 섭취 시각을 기준으로 연결 가능한 배변 기록만 분석해요.',
    sufficient:'식사·배변이 모두 기록된 자료가 더 있어야 공정한 비교가 가능해요.',details:[],extras:[]};
  }
- const valid=r.verified&&!r.confound;
+ const valid=r.verified&&!r.confound&&!r.comparisonOnly;
  const diff=jg191Diff(r.full.exposedCases,r.full.exposed,r.full.otherCases,r.full.other);
  const what=jg1811Outcome(r.outcome);
  const lead=diff===null?`${r.food} 섭취 후 ${r.lag}의 기록을 확인했어요.`:
@@ -3740,7 +3750,7 @@ $('supportView').addEventListener('click',e=>{if(e.target.closest('[data-view="d
 </script>
 <script id="jangilgi-v110-addon">
 /* 장일기 v1.1.0: additive UI and profile options only. No changes to vault, Firebase, or record schema. */
-const JANGILGI_VERSION='1.11.2';
+const JANGILGI_VERSION='1.12.0';
 const JANGILGI_RELEASE_STEPS=[];
 
 /* old release steps (preserved in changelog below) */
@@ -3750,6 +3760,7 @@ const JG184_OLDER_RELEASE_STEPS=[
   ['v1.8.2 → v1.8.3 · JSON 형식 점검','기존 기록과 조리 특성·시각은 보존하며, 중복 식별자와 생활습관 값 등을 추가로 검사해요.']
 ];
 const JANGILGI_CHANGELOG=[
+ {version:'1.12.0',date:'2026-12-20',title:'AI 맞춤 생활 실험',details:['실제 분석에서 하나의 상황만 선정해 AI 실험과 연결','필요하지 않은 실험은 추천하지 않음','매운 음식 비교와 실험 진행 기록 개선','실제 사용자의 기록은 외부 AI에 보내지 않음']},
  {version:'1.11.2',date:'2026-12-19',title:'반복되는 변화와 맞춤 실험',details:['최근 악화뿐 아니라 여러 기간에서 반복되는 생활 패턴으로 실험 추천','민서·도윤·유나 가상 기록 추가','모든 페르소나와 실제 사용자에게 공통 추천 기준 적용']},
  {version:'1.11.1',date:'2026-12-19',title:'변화 분석 간결화 및 범용 실험 추천',details:['가장 큰 변화와 관련 가능성이 있는 요인만 쉬운 문장과 그래프로 표시','뚜렷한 변화가 없거나 기록 부족인 경우에도 관찰 실험 제안','페르소나 실험 시작·실천·종료 지원 및 독립 저장']},
  {version:'1.11.0',date:'2026-12-19',title:'변화 분석과 요인 추적',details:['건강 인사이트와 분리된 변화 분석 메뉴','가장 크게 달라진 배변 형태를 우선 표시하고 생활·식사 요인과 변화 구간을 시계열 그래프로 추적','원인 후보별 이전·변화 중·이후 비교와 기록 부족 안내','생활 습관 실험실을 변화 분석과 연결']},
@@ -6674,6 +6685,8 @@ const oldNavigate=navigate;navigate=function(v){oldNavigate(v);if(v==='bowelStat
 #labView .jg110-stopped-head h2{margin:4px 0;font-size:19px;color:var(--deep)}
 #labView .jg110-stopped-explanation{font-size:12px;color:#5d7967;line-height:1.75;margin:8px 0 12px}
 #labView .jg110-stopped-head button{border:1px solid #c9daca;border-radius:9px;padding:8px 11px;background:#f4faf3;font-size:12px;color:#38654a}
+#labView .jg12-plan-meta{display:flex;justify-content:space-between;font-size:12px;color:#617969;margin-bottom:8px}
+#labView .jg12-actions{padding-left:20px;margin:7px 0 0;display:grid;gap:7px;color:#365340;font-size:14px;line-height:1.6}
 </style>
 <script id="jangilgi-v110-habit-lab-script">
 /* v1.10.5: habit-lab recommendations stay tied to visible personal analysis; UI is simplified. */
@@ -6704,7 +6717,7 @@ const labToday=()=>jgPersona?dateKey(new Date()):today();
 const labDays=lab=>[7,14,21,28].includes(Number(lab?.durationDays))?Number(lab.durationDays):7;
 const labSelectedDays=d=>[7,14,21,28].includes(Number(d?.profile?.labDurationDays))?Number(d.profile.labDurationDays):7;
 const labSourceLabel=t=>({water:'수분 분석',sleep:'수면 분석',stress:'스트레스 분석',meal:'식사 분석',recent:'배변 변화 분석',change:'변화 분석'})[t]||'개인별 분석';
-const validLab=(lab)=>lab&&typeof lab.id==='string'&&TEMPLATES[lab.templateId]&&/^\d{4}-\d{2}-\d{2}$/.test(lab.startDate)&&['active','completed','stopped'].includes(lab.status);
+const validLab=(lab)=>lab&&typeof lab.id==='string'&&TEMPLATES[lab.templateId]&&/^\d{4}-\d{2}-\d{2}$/.test(lab.startDate)&&['active','completed','stopped'].includes(lab.status)&&(!lab.plan||!!cleanPlan(lab.plan,lab.plan.origin));
 function labs(d){return (Array.isArray(d?.profile?.labExperiments)?d.profile.labExperiments:[]).filter(validLab).slice(0,100);}
 function activeLab(d){return labs(d).find(x=>x.status==='active');}
 function labCheckedDays(lab){
@@ -6738,7 +6751,7 @@ function measurements(data,start,end){
   strain:rows.filter(e=>Number(e.strain)>=2).length,strainKnown:rows.filter(e=>e.strain!=null&&Number.isFinite(Number(e.strain))&&Number(e.strain)>=0&&Number(e.strain)<=3).length,
   days:new Set(rows.map(e=>dateKey(e.at))).size};
 }
-function warningInRecent(data){const start=shift(today(),-13);return (data?.events||[]).some(e=>e?.at&&dateKey(e.at)>=start&&dateKey(e.at)<=today()&&Array.isArray(e.redFlags)&&e.redFlags.length>0);}
+function warningInRecent(data){const end=jgPersona?.reference||today(),start=shift(end,-13);return (data?.events||[]).some(e=>e?.at&&dateKey(e.at)>=start&&dateKey(e.at)<=end&&Array.isArray(e.redFlags)&&e.redFlags.length>0);}
 /* v1.10.2: derive actions from observations that can be READ in the actual
  * Personal Analysis view. Verified results are preferred, but are NOT mandatory.
  * Sparse comparisons are clearly labeled and never presented as causal evidence.
@@ -6749,7 +6762,7 @@ function recommendations(data){
  const days=selectedAnalysisDays(data),report=diaryChanges(data,days),changes=dcChanges(report),c=changes[0];
  // Look for a recent deterioration, not simply the largest historical difference.
  const recent=changes.filter(x=>x.diff>0&&x.back<=14).map(x=>({c:x,f:dcRanked(report,x)[0]})).find(x=>x.f&&x.c.diff>=.25);
- const changeReco=({c,f})=>({id:f.id,kind:'preliminary',analysisTab:'change',targetOutcome:c.id,recentMetric:c.id+'|'+c.from,
+ const changeReco=({c,f})=>({id:f.id,kind:'preliminary',analysisTab:'change',targetOutcome:c.id,recentMetric:c.id+'|'+c.from,factor:f.label+' '+(f.delta>0?'증가':'감소'),factorLabel:f.id==='meals'?dcFactorName(f):({water:'수분 섭취',sleep:'수면 상태',stress:'스트레스'})[f.id],sample:c.x+'/'+c.a.length+'일 → '+c.y+'/'+c.b.length+'일; 요인 '+f.text,
    why:dcPeriod(c)+'에 '+dcFactorName(f)+(f.id==='meals'?'가 ':'이 ')+(f.delta>0?'늘었고':'줄었고')+', '+dcNames[c.id]+'의 기록도 달라졌어요.',
    evidence:'같은 시기에 달라진 기록을 바탕으로 제안했어요. 원인이나 실험 효과를 확정할 수는 없어요.'});
  const ranked=analyzeLifestylePatterns(data,days).flatMap(h=>jg191RankedCandidates(h).filter(r=>{
@@ -6760,19 +6773,71 @@ function recommendations(data){
  const r=ranked[0];
  // A validated repeated pattern is stronger than a single exploratory episode.
  if(recent&&!r?.outcome.qualified)return [changeReco(recent)];
- if(r)return [{id:r.habit,kind:r.outcome.qualified?'observed':'preliminary',analysisTab:r.habit,windowId:r.panel.id,outcomeId:r.outcome.id,targetOutcome:r.outcome.id,
+ if(r)return [{id:r.habit,kind:r.outcome.qualified?'observed':'preliminary',analysisTab:r.habit,windowId:r.panel.id,outcomeId:r.outcome.id,targetOutcome:r.outcome.id,factor:jg1811Condition(r.habit,r.panel),factorLabel:({water:'수분 섭취',sleep:'수면 상태',stress:'스트레스'})[r.habit],sample:r.outcome.exposedCases+'/'+r.outcome.exposedCount+'일 vs '+r.outcome.otherCases+'/'+r.outcome.otherCount+'일',
   why:jg14Sentence(r.panel,r.habit,r.outcome)+' 이후 기록에서도 같은 경향이 있었어요.',
   evidence:'여러 기간의 비교 기록에서 같은 방향을 찾았어요. 아직 원인이라고 단정할 수는 없어요.'}];
  // A replicated meal association can also suggest a record-based, non-restrictive trial.
  const food=analyzeFoodPatterns(data,days).qualified.find(f=>f.full.exposed>=8&&f.full.other>=8&&f.full.diff>=.2);
  if(food){const target=food.outcome.includes('1~2')?'hard':food.outcome.includes('6~7')?'loose':food.outcome.includes('복통')?'pain':food.outcome.includes('힘주기')?'strain':'';
-  if(target)return [{id:'meals',kind:'preliminary',analysisTab:'meal',targetOutcome:target,why:food.food+' 섭취 후 '+dcNames[target]+'의 기록이 더 자주 나타났어요.',evidence:'이후 기록에서도 비슷했어요. 음식을 제한하거나 원인으로 단정하지 않아요.'}];}
- const n=(data.events||[]).length;
- return [{id:'observe',kind:'observe',analysisTab:'change',targetOutcome:c?.id||'',recentMetric:c?c.id+'|'+c.from:'',
-  why:c?'배변 상태가 달라졌지만 실험할 만큼 뚜렷한 원인 후보가 아직 없어요.':n<8?'기록이 적어서 아직 뚜렷한 관계를 찾기 어려워요.':'뚜렷한 변화나 원인 후보가 없어요. 평소의 상태를 더 알아봐요.',
-  evidence:'원인이 있다고 가정하지 않고 생활과 배변 기록을 함께 모으는 관찰 실험이에요.'}];
+  if(target)return [{id:'meals',kind:'preliminary',analysisTab:'meal',targetOutcome:target,factor:food.food+' 섭취 '+food.lag+' 후',factorLabel:food.food,sample:food.full.exposedCases+'/'+food.full.exposed+'회 vs '+food.full.otherCases+'/'+food.full.other+'회',why:food.food+' 섭취 후 '+dcNames[target]+'의 기록이 더 자주 나타났어요.',evidence:'이후 기록에서도 비슷했어요. 음식을 제한하거나 원인으로 단정하지 않아요.'}];}
+ return [];
 }
-window.__jgLabRecommendation=(data,c)=>{const active=activeLab(data);if(active)return {...TEMPLATES[active.templateId],active:true};const r=recommendations(data)[0];return {...TEMPLATES[r.id],reason:r.why};};
+// Only a compact, program-selected synthetic scenario can be retrieved by the
+// browser. Real users never make requests to the Worker. The Worker stores plans
+// by this scenario fingerprint, not arbitrary personal data.
+const WORKER_URL='https://jangilgi-ai.louis1004kkh.workers.dev';
+const planCache=new Map();
+const planPending=new Map();
+function scenario(data){
+ if(!data||warningInRecent(data))return null;
+ const r=recommendations(data)[0];if(!r)return null;
+ const input={source:r.analysisTab==='change'?'change':'insight',factor:r.factor,outcome:dcNames[r.targetOutcome],evidence:r.why+' '+r.sample,mode:r.id==='meals'?'observation':'behavior',experimentNeeded:true,safetyScreenPassed:true};
+ const raw=JSON.stringify(['1.12.0',selectedAnalysisDays(data),input]);
+ let h=2166136261;for(let i=0;i<raw.length;i++){h^=raw.charCodeAt(i);h=Math.imul(h,16777619);}
+ return {r,input,key:'jg12-'+(h>>>0).toString(16).padStart(8,'0')};
+}
+window.__jgExperimentScenario=()=>{const d=readData(),x=scenario(d);return x?{persona:jgPersona?.id||null,key:x.key,analysis:x.input}:null;};
+// The same validation is used when receiving and restoring AI plans.
+function cleanPlan(p,origin){
+ if(!p||typeof p.title!=='string'||typeof p.goal!=='string'||!Array.isArray(p.actions)||![7,14,21,28].includes(p.days))return null;
+ const title=p.title.trim(),goal=p.goal.trim(),actions=p.actions.map(x=>typeof x==='string'?x.trim():'');
+ if(!title||title.length>100||!goal||goal.length>180||actions.length<1||actions.length>4||actions.some(a=>!a||a.length>200))return null;
+ const forbidden=/단식|금식|칼로리|체중\s*(감량|줄이기)|굶|구토\s*유도|약물|완하제|관장|수분\s*제한|수면\s*제한|[0-9]+\s*(ml|mL|리터|L|kcal)|음식\s*(금지|제한)|끼니\s*(거르|줄이)/i;
+ if(forbidden.test([title,goal,...actions].join(' ')))return null;
+ return {title,goal,days:p.days,actions,origin};
+}
+function localPlan(x,data){
+ const r=x.r,what=dcNames[r.targetOutcome]||'배변 상태',factor=r.factorLabel||r.factor;
+ const actions=[factor+' 관련 내용을 기존 생활 기록에 남기기','증상 여부와 관계없이 평소처럼 배변 기록 남기기'];
+ return {title:factor+' · '+what+' 함께 살펴보기',goal:factor+' 및 '+what+'의 관계가 이후 기록에서도 반복되는지 확인해요.',days:labSelectedDays(data),actions,origin:'local'};
+}
+function cacheId(x){return jgPersona.id+':'+x.key;}
+function currentPlan(x,d){return (jgPersona&&planCache.get(cacheId(x))?.plan)||localPlan(x,d);}
+function getPersonaPlan(x){
+ if(!jgPersona||!x||!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/i.test(WORKER_URL))return;
+ const id=cacheId(x);
+ if(planPending.has(id)||planCache.has(id))return;
+ const request=(async()=>{
+  try{
+   const url=new URL('/persona',WORKER_URL);url.searchParams.set('id',jgPersona.id);url.searchParams.set('key',x.key);
+   const response=await fetch(url,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(6500)});
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const raw=await response.json(),record=raw.record||raw;
+   const plan=record.ready!==false&&record.key===x.key&&record.recommended===true?cleanPlan(record.experiment,'ai'):null;
+   planCache.set(id,{plan,status:plan?'ready':record.ready===false?'pending':'unavailable'});
+  }catch(e){planCache.set(id,{plan:null,status:'unavailable'});}
+ })();
+ planPending.set(id,request);
+ request.finally(()=>{planPending.delete(id);if(document.getElementById('labView')?.classList.contains('active-view'))draw();});
+}
+function labTemplate(lab){const p=cleanPlan(lab.plan,lab.plan?.origin==='ai'?'ai':'local');return p?{...p,action:p.actions.join(' · ')}:TEMPLATES[lab.templateId];}
+function planActions(p){return '<ul class="jg12-actions">'+p.actions.map(a=>'<li>'+E(a)+'</li>').join('')+'</ul>';}
+window.__jgLabRecommendation=(data,c)=>{
+ const active=activeLab(data);if(active)return {...labTemplate(active),active:true};
+ const x=scenario(data);if(!x)return null;
+ // Show the actual candidate rather than a generic template.
+ return {title:x.r.factorLabel+' 관련 실험',reason:x.r.why};
+};
 
 function sourceBlock(id){const url=SOURCES[id],template=TEMPLATES[id];return url?`<a href="${E(url)}" target="_blank" rel="noopener noreferrer">근거 자료: ${E(template.src)} ↗</a>`:`<small class="jg110-evidence">${E(template.src)} · 의학적 효과 주장 없음</small>`;}
 function empty(msg){return `<div class="jg110-empty">${E(msg)}</div>`;}
@@ -6809,26 +6874,30 @@ function focusLabel(id){const map={hard:'단단한 변 줄이기',loose:'묽은 
 function drawRecommendations(data){
  const root=$('jg110-recommendation-list');if(!root)return;
  if(activeLab(data)){root.replaceChildren();return;}
- const active=null,recs=recommendations(data),warning=warningInRecent(data),days=labSelectedDays(data);
- const card=(r,index)=>{const t=TEMPLATES[r.id];
- return `<article class="jg110-rec jg110-personal-card">
-  <h3>${E(t.title)}</h3><p>${E(r.why)}</p>
-  <div class="jg1106-action"><strong>해볼 행동</strong><p>${E(t.action)}</p></div>
-  <div class="jg110-rec-actions"><button type="button" class="jg110-primary" data-jg110-start="${r.id}" data-jg110-index="${index}" ${active||(data.demo&&!jgPersona)||warning?'disabled':''}>${warning?'상담 안내 우선':(data.demo&&!jgPersona)?'데모에서는 시작 불가':'실험 시작하기'}</button><button type="button" class="jg110-textbtn" data-jg110-open-analysis="${E(r.analysisTab)}" data-jg110-window="${E(r.windowId||'')}" data-jg110-outcome="${E(r.outcomeId||'')}" data-jg110-recent="${E(r.recentMetric||'')}">분석 보기</button></div>
-  <details class="jg110-more"><summary>추천 근거</summary><div class="jg110-more-body"><p>${E(r.evidence)}</p><p>${E(t.basis)}</p>${sourceBlock(r.id)}</div></details></article>`;};
-
- root.innerHTML=(warning?'<div class="jg110-caution"><strong>최근 주의 증상 기록이 있어요.</strong> 실험보다 보호자 또는 의료진과 상담을 먼저 고려해 주세요.</div>':'')+
- (recs.length?`<div class="jg110-rec-grid">${recs.map(card).join('')}</div>`:empty('최근 또는 직전 주에 뚜렷하게 늘어난 증상과 함께 증가한 요인이 확인될 때 실험을 추천해요.'));
+ if(warningInRecent(data)){root.innerHTML='<div class="jg110-caution"><strong>최근 주의 증상 기록이 있어요.</strong> 실험보다 보호자 또는 의료진과 상담을 먼저 고려해 주세요.</div>';return;}
+ const x=scenario(data);
+ if(!x){root.innerHTML=empty('지금은 추천할 실험이 없어요. 새로 달라진 점이나 반복되는 관계가 나타나면 알려드릴게요.');return;}
+ const r=x.r,p=currentPlan(x,data),id=jgPersona?cacheId(x):null;
+ if(jgPersona&&document.getElementById('labView')?.classList.contains('active-view'))getPersonaPlan(x);
+ const pending=id&&planPending.has(id),state=id&&planCache.get(id)?.status;
+ const note=p.origin==='ai'?'AI 맞춤 실험':pending?'AI 실험 확인 중…':jgPersona?(state==='unavailable'?'기록 기반 관찰 · AI 연결 대기':'기록 기반 관찰 · AI 준비 전'):'기록 기반 관찰 · 외부 전송 없음';
+ root.innerHTML=`<article class="jg110-rec jg110-personal-card">
+  <div class="jg12-plan-meta"><span>${E(note)}</span><span>${p.days}일</span></div>
+  <h3>${E(p.title)}</h3><p>${E(r.why)}</p>
+  <div class="jg1106-action"><strong>무엇을 확인할까요?</strong><p>${E(p.goal)}</p></div>
+  <div class="jg1106-action"><strong>해볼 행동</strong>${planActions(p)}</div>
+  <div class="jg110-rec-actions"><button type="button" class="jg110-primary" data-jg110-start="${E(r.id)}" data-jg110-key="${E(x.key)}" ${pending||(data.demo&&!jgPersona)?'disabled':''}>${pending?'AI 실험 확인 중':p.origin==='ai'?'실험 시작하기':'관찰 시작하기'}</button><button type="button" class="jg110-textbtn" data-jg110-open-analysis="${E(r.analysisTab)}" data-jg110-window="${E(r.windowId||'')}" data-jg110-outcome="${E(r.outcomeId||'')}" data-jg110-recent="${E(r.recentMetric||'')}">분석 보기</button>${id&&state&&state!=='ready'?'<button type="button" class="jg110-textbtn" data-jg12-retry>AI 실험 다시 확인</button>':''}</div>
+  <details class="jg110-more"><summary>추천 근거</summary><div class="jg110-more-body"><p>${E(r.evidence)}</p><p>${E(r.sample)}</p></div></details></article>`;
 }
 function drawActive(data){
  const root=$('jg110-active-content');if(!root)return;
  const lab=activeLab(data);if(!lab){root.innerHTML='';return;}
- const t=TEMPLATES[lab.templateId],daysTotal=labDays(lab),end=shift(lab.startDate,daysTotal-1),done=unique(Array.isArray(lab.checkIns)?lab.checkIns:[]),week=['일','월','화','수','목','금','토'];
+ const t=labTemplate(lab),daysTotal=labDays(lab),end=shift(lab.startDate,daysTotal-1),done=unique(Array.isArray(lab.checkIns)?lab.checkIns:[]),week=['일','월','화','수','목','금','토'];
  const buttons=Array.from({length:daysTotal},(_,i)=>{const day=shift(lab.startDate,i),checked=done.includes(day),weekday=week[new Date(day+'T12:00:00').getDay()];return `<button class="jg110-day" type="button" data-jg110-check="${day}" aria-pressed="${checked}" aria-label="${day} ${checked?'실천 기록됨':'실천 체크'}" ${day>labToday()?'disabled':''}><b>${weekday} ${Number(day.slice(-2))}일</b><span>${checked?'✓':'＋'}</span></button>`;}).join('');
  const snapshot=lab.analysisSnapshot||{},checked=labCheckedDays(lab),canFinish=labToday()>=end&&checked.length===daysTotal;
  root.innerHTML=`<article class="jg110-active-card"><div class="jg110-active-head"><div><span class="jg110-chip">${E(lab.startDate)} ~ ${E(end)} · ${daysTotal}일 실험</span><h3>${E(t.title)}</h3></div><span class="jg110-progress-pill">체크 ${checked.length}/${daysTotal}일</span></div>
- <div class="jg1106-action"><strong>확인하려는 변화</strong><p>${E(focusLabel(lab.focusOutcome||''))}</p></div>
- <div class="jg1106-action"><strong>오늘의 실천</strong><p>${E(t.action)}</p></div>
+ <div class="jg1106-action"><strong>확인하려는 변화</strong><p>${E(t.goal||focusLabel(lab.focusOutcome||''))}</p></div>
+ <div class="jg1106-action"><strong>오늘의 실천</strong>${t.actions?planActions(t):`<p>${E(t.action)}</p>`}</div>
  ${snapshot.why?`<details class="jg110-more"><summary>이 실험을 선택한 이유</summary><div class="jg110-more-body"><p>${E(snapshot.why)}</p></div></details>`:''}
  <div class="jg110-dates" role="group" aria-label="실천 날짜 체크">${buttons}</div>
  <p>해본 날만 체크하세요. 기간 종료 후 모든 날짜를 체크했을 때만 완주 기록으로 남아요. 미체크를 건강상의 실패로 판단하지 않아요.</p>
@@ -6837,7 +6906,7 @@ function drawActive(data){
 function drawHistory(data){
  const root=$('jg110-history-content');if(!root)return;
  const items=labs(data).filter(labWasFullyCompleted).slice().reverse();
- root.innerHTML=items.length?items.map(lab=>{const t=TEMPLATES[lab.templateId],d=labDays(lab),end=shift(lab.startDate,d-1),checked=unique(lab.checkIns||[]).length,snapshot=lab.analysisSnapshot||{};
+ root.innerHTML=items.length?items.map(lab=>{const t=labTemplate(lab),d=labDays(lab),end=shift(lab.startDate,d-1),checked=unique(lab.checkIns||[]).length,snapshot=lab.analysisSnapshot||{};
  return `<article class="jg110-history-entry"><div class="jg110-rec-head"><span class="jg110-chip">완주 · ${d}일</span><span class="jg110-badge-soft">체크 ${checked}/${d}일</span></div><h3>${E(t.title)}</h3><p>${E(lab.startDate)} ~ ${E(end)}</p><div class="jg1106-reason"><strong>확인하려던 변화</strong><p>${E(focusLabel(lab.focusOutcome||''))}</p></div><div class="jg1106-reason"><strong>당시 추천 이유</strong><p>${E(snapshot.why||'이전 버전에서 시작해 원본 분석 근거가 저장되지 않은 실험이에요.')}</p></div>${reviewHTML(data,lab)}</article>`;}).join(''):empty('아직 완주한 실험이 없어요. 중단한 실험이나 기간만 끝난 실험은 실험 로그에 표시하지 않아요.');
 }
 let justStoppedLab=null;
@@ -6845,7 +6914,7 @@ function drawStopped(data){
  const panel=$('jg110-lab-stopped-result');if(!panel)return;
  const lab=justStoppedLab;
  if(!lab){panel.hidden=true;panel.innerHTML='';return;}
- const template=TEMPLATES[lab.templateId];
+ const template=labTemplate(lab);
  if(!template){panel.hidden=true;panel.innerHTML='';return;}
  const {sufficient,cutoff}=labReviewWindow(data,lab);
  panel.hidden=false;
@@ -6891,10 +6960,11 @@ $('labView').addEventListener('click',async ev=>{
    return;
  }
  const dismiss=ev.target.closest('[data-jg110-dismiss-stopped]');if(dismiss){justStoppedLab=null;draw();return;}
- const start=ev.target.closest('[data-jg110-start]');if(start){const id=start.dataset.jg110Start;if(!TEMPLATES[id])return;await update(arr=>{if(arr.some(x=>x.status==='active')){showToast('진행 중인 실험을 먼저 완료하거나 중단해 주세요.');return false;}if(arr.length>=100){showToast('기록 한도(100개)에 도달했어요.');return false;}const data=readLabData();if(warningInRecent(data)){showToast('주의 증상 기록이 있어 상담 안내를 먼저 확인해 주세요.');return false;}const candidate=recommendations(data)[Number(start.dataset.jg110Index)];
- if(!candidate||candidate.id!==id){showToast('추천 정보가 바뀌었어요. 실험실을 다시 열어 주세요.');return false;}
- const goal=candidate.targetOutcome||'',duration=labSelectedDays(data);
- const trial={id:(crypto.randomUUID?.()||`lab-${Date.now()}`),templateId:id,startDate:labToday(),durationDays:duration,status:'active',checkIns:[],analysisSnapshot:{why:String(candidate.why||'').slice(0,700),evidence:String(candidate.evidence||'').slice(0,500),tab:String(candidate.analysisTab||'').slice(0,40),kind:String(candidate.kind||'').slice(0,25)}};
+ const retry=ev.target.closest('[data-jg12-retry]');if(retry&&jgPersona){const x=scenario(readLabData());if(x){planCache.delete(cacheId(x));draw();}return;}
+ const start=ev.target.closest('[data-jg110-start]');if(start){const id=start.dataset.jg110Start;if(!TEMPLATES[id])return;await update(arr=>{if(arr.some(x=>x.status==='active')){showToast('진행 중인 실험을 먼저 완료하거나 중단해 주세요.');return false;}if(arr.length>=100){showToast('기록 한도(100개)에 도달했어요.');return false;}const data=readLabData();if(warningInRecent(data)){showToast('주의 증상 기록이 있어 상담 안내를 먼저 확인해 주세요.');return false;}const x=scenario(data),candidate=x?.r;
+ if(!candidate||candidate.id!==id||x.key!==start.dataset.jg110Key||(jgPersona&&planPending.has(cacheId(x)))){showToast('추천 정보가 바뀌었어요. 실험실을 다시 열어 주세요.');return false;}
+ const plan=currentPlan(x,data),goal=candidate.targetOutcome||'',duration=plan.days;
+ const trial={id:(crypto.randomUUID?.()||`lab-${Date.now()}`),templateId:id,plan:structuredClone(plan),startDate:labToday(),durationDays:duration,status:'active',checkIns:[],analysisSnapshot:{why:String(candidate.why||'').slice(0,700),evidence:String(candidate.evidence||'').slice(0,500),tab:String(candidate.analysisTab||'').slice(0,40),kind:String(candidate.kind||'').slice(0,25)}};
  if(['hard','loose','pain','strain'].includes(goal))trial.focusOutcome=goal;
  arr.push(trial);return true;});return;}
  const toggle=ev.target.closest('[data-jg110-check]');if(toggle){const day=toggle.dataset.jg110Check;await update(arr=>{const cur=arr.find(x=>x.status==='active');if(!cur||day<cur.startDate||day>shift(cur.startDate,labDays(cur)-1)||day>labToday())return false;cur.checkIns=unique(Array.isArray(cur.checkIns)?cur.checkIns:[]);cur.checkIns=cur.checkIns.includes(day)?cur.checkIns.filter(d=>d!==day):[...cur.checkIns,day].sort();return true;});return;}
