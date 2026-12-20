@@ -1,8 +1,8 @@
 {
-  "version": "1.14.0",
+  "version": "1.15.0",
   "date": "2026-12-20",
   "notice": "",
   "releasedAt": "2026-12-20",
-  "headline": "장일기 v1.14.0 범용 AI 실험 설계",
-  "description": "실제 분석 요약으로 모든 데이터에서 동일한 AI 실험을 생성합니다."
+  "headline": "장일기 v1.15.0 직접 만드는 AI 실험",
+  "description": "실험 만들기 버튼을 누를 때만 새로운 실험을 만들어요."
 }
