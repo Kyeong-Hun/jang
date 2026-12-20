@@ -1,8 +1,8 @@
 {
-  "version": "1.12.0",
+  "version": "1.13.0",
   "date": "2026-12-20",
   "notice": "",
   "releasedAt": "2026-12-20",
-  "headline": "장일기 v1.12.0 AI 맞춤 생활 실험",
-  "description": "분석 기반 AI 실험 연결, 불필요한 추천 제거, 매운 음식 분석 보완."
+  "headline": "장일기 v1.13.0 개인 맞춤 AI 실험",
+  "description": "일반 계정 AI 실험 연동 및 개인정보 최소화."
 }

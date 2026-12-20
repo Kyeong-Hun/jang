@@ -1290,7 +1290,7 @@ html[data-persona] :is(.account-menu-holder,[data-image-account],[data-image-exp
 </section>
 <section class="view" id="changeView" aria-label="변화 분석"><div id="changeContent"></div></section>
 <section class="view" id="labView" aria-label="생활 습관 실험실">
- <header class="jg110-top"><div><div class="eyebrow">생활 실험 · v1.12.0</div><h1>생활 습관 <em>실험실</em></h1><p>분석에서 발견한 변화에 맞춰 작은 실험을 해보세요.</p></div><button type="button" class="jg110-outline" data-view="analysis">← 개인 분석 보기</button></header>
+ <header class="jg110-top"><div><div class="eyebrow">생활 실험 · v1.13.0</div><h1>생활 습관 <em>실험실</em></h1><p>분석에서 발견한 변화에 맞춰 작은 실험을 해보세요.</p></div><button type="button" class="jg110-outline" data-view="analysis">← 개인 분석 보기</button></header>
  <div class="jg110-main">
   <section id="jg110-lab-stopped-result" class="jg110-section" hidden aria-live="polite"></section>
   <section id="jg110-lab-active" class="jg110-section" hidden><div class="jg110-section-title"><div><span class="section-kicker">IN PROGRESS</span><h2>내가 선택한 실험</h2></div><small>해본 날만 체크</small></div><div id="jg110-active-content" aria-live="polite"></div></section>
@@ -3750,7 +3750,7 @@ $('supportView').addEventListener('click',e=>{if(e.target.closest('[data-view="d
 </script>
 <script id="jangilgi-v110-addon">
 /* 장일기 v1.1.0: additive UI and profile options only. No changes to vault, Firebase, or record schema. */
-const JANGILGI_VERSION='1.12.0';
+const JANGILGI_VERSION='1.13.0';
 const JANGILGI_RELEASE_STEPS=[];
 
 /* old release steps (preserved in changelog below) */
@@ -3760,6 +3760,7 @@ const JG184_OLDER_RELEASE_STEPS=[
   ['v1.8.2 → v1.8.3 · JSON 형식 점검','기존 기록과 조리 특성·시각은 보존하며, 중복 식별자와 생활습관 값 등을 추가로 검사해요.']
 ];
 const JANGILGI_CHANGELOG=[
+ {version:'1.13.0',date:'2026-12-20',title:'개인 맞춤 AI 실험',details:['일반 계정의 변화·인사이트에서 AI 생활 실험 생성','개인 기록은 기기에서 분석하고 생활 요인만 전달']},
  {version:'1.12.0',date:'2026-12-20',title:'AI 맞춤 생활 실험',details:['실제 분석에서 하나의 상황만 선정해 AI 실험과 연결','필요하지 않은 실험은 추천하지 않음','매운 음식 비교와 실험 진행 기록 개선','실제 사용자의 기록은 외부 AI에 보내지 않음']},
  {version:'1.11.2',date:'2026-12-19',title:'반복되는 변화와 맞춤 실험',details:['최근 악화뿐 아니라 여러 기간에서 반복되는 생활 패턴으로 실험 추천','민서·도윤·유나 가상 기록 추가','모든 페르소나와 실제 사용자에게 공통 추천 기준 적용']},
  {version:'1.11.1',date:'2026-12-19',title:'변화 분석 간결화 및 범용 실험 추천',details:['가장 큰 변화와 관련 가능성이 있는 요인만 쉬운 문장과 그래프로 표시','뚜렷한 변화가 없거나 기록 부족인 경우에도 관찰 실험 제안','페르소나 실험 시작·실천·종료 지원 및 독립 저장']},
@@ -4644,6 +4645,8 @@ else{
    }
   };
   let mode='signin',currentId=null,inSession=false,currentKey=null,currentVault=null;
+  window.__jgAIAccount=()=>inSession&&auth.currentUser?.emailVerified?auth.currentUser.uid:null;
+  window.__jgAIIdToken=async()=>{if(!window.__jgAIAccount())throw Error('login_required');return getIdToken(auth.currentUser);};
   let pendingPassword='',pendingSetup=null,recoveryPassword='',unlockRef=null;
   // A field-by-field comparison avoids JSON object property-order false positives.
   function jgSameCipherBox(a,b){
@@ -6811,8 +6814,26 @@ function localPlan(x,data){
  const actions=[factor+' 관련 내용을 기존 생활 기록에 남기기','증상 여부와 관계없이 평소처럼 배변 기록 남기기'];
  return {title:factor+' · '+what+' 함께 살펴보기',goal:factor+' 및 '+what+'의 관계가 이후 기록에서도 반복되는지 확인해요.',days:labSelectedDays(data),actions,origin:'local'};
 }
-function cacheId(x){return jgPersona.id+':'+x.key;}
-function currentPlan(x,d){return (jgPersona&&planCache.get(cacheId(x))?.plan)||localPlan(x,d);}
+function cacheId(x){return (jgPersona?'persona:'+jgPersona.id:'user:'+String(window.__jgAIAccount?.()||''))+':'+x.key;}
+function currentPlan(x,d){return planCache.get(cacheId(x))?.plan||(jgPersona?localPlan(x,d):null);}
+function userTopic(r){return r.id==='meals'?(/매운 음식/.test(r.factorLabel||r.factor)?'spicy':'meals'):r.id;}
+async function getUserPlan(x){
+ const uid=window.__jgAIAccount?.();if(!uid||!x||jgPersona)return;
+ const id=cacheId(x);if(planPending.has(id))return;
+ const topic=userTopic(x.r);if(!['stress','water','sleep','spicy','meals'].includes(topic))return;
+ planCache.delete(id);
+ const job=(async()=>{try{
+  const token=await window.__jgAIIdToken();
+  if(window.__jgAIAccount?.()!==uid)return;
+  const res=await fetch(WORKER_URL+'/user/generate',{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({topic,source:x.input.source}),signal:AbortSignal.timeout(90000)});
+  const raw=await res.json();if(!res.ok||!raw.success||!raw.recommended)throw Error(raw.error||'generation_failed');
+  const plan=cleanPlan({...raw.experiment,goal:(x.r.factorLabel||x.r.factor)+' 관련 행동을 실천하며 '+(dcNames[x.r.targetOutcome]||'배변 상태')+' 기록이 어떻게 달라지는지 살펴봐요.'},'ai');
+  if(!plan)throw Error('invalid_plan');
+  if(window.__jgAIAccount?.()===uid)planCache.set(id,{plan,status:'ready'});
+ }catch(e){if(window.__jgAIAccount?.()===uid)planCache.set(id,{plan:null,status:e.message==='rate_limit'?'limit':'unavailable'});}})();
+ planPending.set(id,job);draw();
+ try{await job;}finally{planPending.delete(id);if(window.__jgAIAccount?.()===uid)draw();}
+}
 function getPersonaPlan(x){
  if(!jgPersona||!x||!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/i.test(WORKER_URL))return;
  const id=cacheId(x);
@@ -6877,9 +6898,14 @@ function drawRecommendations(data){
  if(warningInRecent(data)){root.innerHTML='<div class="jg110-caution"><strong>최근 주의 증상 기록이 있어요.</strong> 실험보다 보호자 또는 의료진과 상담을 먼저 고려해 주세요.</div>';return;}
  const x=scenario(data);
  if(!x){root.innerHTML=empty('지금은 추천할 실험이 없어요. 새로 달라진 점이나 반복되는 관계가 나타나면 알려드릴게요.');return;}
- const r=x.r,p=currentPlan(x,data),id=jgPersona?cacheId(x):null;
+ const r=x.r,p=currentPlan(x,data),id=cacheId(x);
  if(jgPersona&&document.getElementById('labView')?.classList.contains('active-view'))getPersonaPlan(x);
  const pending=id&&planPending.has(id),state=id&&planCache.get(id)?.status;
+ if(!p){
+  const eligible=!!window.__jgAIAccount?.()&&!data.demo;
+  root.innerHTML=`<article class="jg110-rec jg110-personal-card"><h3>${E(r.factorLabel)} 관련 실험</h3><p>${E(r.why)}</p><p>${pending?'맞춤 실천 방법을 만드는 중이에요…':state==='limit'?'오늘의 AI 생성 한도에 도달했어요.':state==='unavailable'?'AI 실험을 만들지 못했어요. 다시 시도해 주세요.':'AI가 부담 없는 생활 습관을 제안해요.'}</p><small>생성 버튼을 누르면 Cloudflare AI에 생활 요인 종류만 전달해요. 배변 기록, 이름, 날짜와 분석 수치는 보내지 않아요.</small><div class="jg110-rec-actions"><button type="button" class="jg110-primary" data-jg12-generate ${!eligible||pending||state==='limit'?'disabled':''}>${pending?'생성 중…':state==='unavailable'?'다시 만들기':'AI 실험 만들기'}</button><button type="button" class="jg110-textbtn" data-jg110-open-analysis="${E(r.analysisTab)}" data-jg110-window="${E(r.windowId||'')}" data-jg110-outcome="${E(r.outcomeId||'')}" data-jg110-recent="${E(r.recentMetric||'')}">분석 보기</button></div></article>`;
+  return;
+ }
  const note=p.origin==='ai'?'AI 맞춤 실험':pending?'AI 실험 확인 중…':jgPersona?(state==='unavailable'?'기록 기반 관찰 · AI 연결 대기':'기록 기반 관찰 · AI 준비 전'):'기록 기반 관찰 · 외부 전송 없음';
  root.innerHTML=`<article class="jg110-rec jg110-personal-card">
   <div class="jg12-plan-meta"><span>${E(note)}</span><span>${p.days}일</span></div>
@@ -6960,10 +6986,11 @@ $('labView').addEventListener('click',async ev=>{
    return;
  }
  const dismiss=ev.target.closest('[data-jg110-dismiss-stopped]');if(dismiss){justStoppedLab=null;draw();return;}
+ const generate=ev.target.closest('[data-jg12-generate]');if(generate&&!jgPersona){const x=scenario(readLabData());if(x)await getUserPlan(x);return;}
  const retry=ev.target.closest('[data-jg12-retry]');if(retry&&jgPersona){const x=scenario(readLabData());if(x){planCache.delete(cacheId(x));draw();}return;}
  const start=ev.target.closest('[data-jg110-start]');if(start){const id=start.dataset.jg110Start;if(!TEMPLATES[id])return;await update(arr=>{if(arr.some(x=>x.status==='active')){showToast('진행 중인 실험을 먼저 완료하거나 중단해 주세요.');return false;}if(arr.length>=100){showToast('기록 한도(100개)에 도달했어요.');return false;}const data=readLabData();if(warningInRecent(data)){showToast('주의 증상 기록이 있어 상담 안내를 먼저 확인해 주세요.');return false;}const x=scenario(data),candidate=x?.r;
  if(!candidate||candidate.id!==id||x.key!==start.dataset.jg110Key||(jgPersona&&planPending.has(cacheId(x)))){showToast('추천 정보가 바뀌었어요. 실험실을 다시 열어 주세요.');return false;}
- const plan=currentPlan(x,data),goal=candidate.targetOutcome||'',duration=plan.days;
+ const plan=currentPlan(x,data);if(!plan){showToast('AI 실험을 먼저 만들어 주세요.');return false;}const goal=candidate.targetOutcome||'',duration=plan.days;
  const trial={id:(crypto.randomUUID?.()||`lab-${Date.now()}`),templateId:id,plan:structuredClone(plan),startDate:labToday(),durationDays:duration,status:'active',checkIns:[],analysisSnapshot:{why:String(candidate.why||'').slice(0,700),evidence:String(candidate.evidence||'').slice(0,500),tab:String(candidate.analysisTab||'').slice(0,40),kind:String(candidate.kind||'').slice(0,25)}};
  if(['hard','loose','pain','strain'].includes(goal))trial.focusOutcome=goal;
  arr.push(trial);return true;});return;}
